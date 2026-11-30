@@ -3,9 +3,7 @@ title: linearity of expectation
 tags: [mathematics]
 ---
 
-## Prompt
-
-State and prove linearity for two real random variables. Is independence required?
+The expectation of a weighted sum of random variables is the same weighted sum of their expectations, whether or not the variables are independent.
 
 ## Statement
 

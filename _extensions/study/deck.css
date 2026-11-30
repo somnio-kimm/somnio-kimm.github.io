@@ -194,10 +194,9 @@
   overflow-y: hidden;
   padding-block: 0.25rem;
 }
-/* A card takes the whole row while its formal text or proof is open. */
+/* A card takes the whole row while its statement or proof is open. */
 .deck-grid .deck-card:has(details[data-collapsed][open]) { grid-column: 1 / -1; }
-.concept-prompt > :last-child { margin-bottom: 0; }
-.concept-definition p { margin: 0 0 0.4rem; }
+.concept-explanation p { margin: 0 0 0.4rem; }
 /* A card in the list opens large in the popup when clicked (deck.js); its
    title is the link that does the same from the keyboard. */
 .deck-list .deck-card { cursor: pointer; transition: border-color 0.15s; }

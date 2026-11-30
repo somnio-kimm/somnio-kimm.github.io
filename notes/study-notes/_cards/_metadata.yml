@@ -1,0 +1,6 @@
+# Card files are read by _extensions/study/cards.lua, not rendered as pages
+# (Quarto skips folders whose names start with "_"). Turn off the editor's
+# render-on-save here so saving a card does not start a preview that fails
+# with "No output created". Preview notes/study-notes/glossary.qmd instead.
+editor:
+  render-on-save: false

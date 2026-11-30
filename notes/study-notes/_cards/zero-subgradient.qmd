@@ -3,9 +3,7 @@ title: zero subgradient and a global minimum
 tags: [mathematics]
 ---
 
-## Prompt
-
-Characterise a global minimiser using the subdifferential. Prove both directions.
+A convex function reaches its global minimum exactly where zero is one of its subgradients, that is, where a flat line supports the graph.
 
 ## Statement
 

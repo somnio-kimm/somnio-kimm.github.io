@@ -3,9 +3,8 @@ title: finite expectation
 tags: [mathematics]
 ---
 
-## Prompt
-
-Define the expectation of a real random variable, and state a condition that makes it finite.
+The expectation of a random variable is its probability-weighted average value.
+It is finite when the average of its absolute value is finite.
 
 ## Statement
 

@@ -3,9 +3,8 @@ title: subgradient and subdifferential
 tags: [mathematics]
 ---
 
-## Prompt
-
-Define a subgradient of a convex function at a point. How does it differ from the subdifferential?
+A subgradient of a convex function at a point is the slope of a line, or plane, that touches the graph there and stays at or below it everywhere.
+The subdifferential is the set of all such slopes at that point.
 
 ## Statement
 

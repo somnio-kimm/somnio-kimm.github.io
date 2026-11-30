@@ -3,9 +3,8 @@ title: subdifferential of absolute value at zero
 tags: [mathematics]
 ---
 
-## Prompt
-
-Find $\partial f(0)$ for $f(x)=|x|$, and prove both necessity and sufficiency.
+The absolute value has a corner at zero, so every slope from minus one to one gives a line that touches its graph there and stays below it.
+Its subdifferential at zero is that whole interval.
 
 ## Statement
 

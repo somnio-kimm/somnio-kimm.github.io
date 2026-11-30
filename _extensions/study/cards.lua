@@ -7,25 +7,23 @@
 --   tags: [mathematics]
 --   ---
 --
---   The definition: what the thing is, in plain text (shown in bubbles).
---
---   ## Prompt
---   What to recall.
+--   Explanation: the idea in plain text (shown in definition bubbles).
 --
 --   ## Statement
---   The formal statement, with math: a mathematical definition or a claim.
+--   The same idea in math, with every assumption: a definition or a claim.
 --
 --   ## Proof
---   Proof of the statement.
+--   The proof of the mathematical claim.
 --
--- Only the title, the tags and the definition are needed; the three headed
--- sections are optional layers, in any order.
+-- The title is the cue. The page labels the layers "Verbal Explanation",
+-- "Mathematical Statement" and "Mathematical Proof"; the two headed sections
+-- are optional, in any order.
 local deck = require("./deck")
 local project = require("../wiki/project")
 local M = {}
 
 local DIRECTORY = "notes/study-notes/_cards"
-local PARTS = {"prompt", "statement", "proof"}
+local PARTS = {"statement", "proof"}
 local cards, by_key
 
 -- Plain text of blocks, paragraphs joined by a space.
@@ -57,11 +55,11 @@ local function read_card(doc, file)
   if not title or pandoc.utils.stringify(title) == "" then error("No title in the header of " .. where) end
   if pandoc.utils.type(title) ~= "Inlines" then title = pandoc.Inlines(pandoc.utils.stringify(title)) end
   local card = {key = key, title = title, label = pandoc.utils.stringify(title),
-    tags = deck.tags(tag_names(doc.meta.tags), where), definition = pandoc.Blocks({})}
+    tags = deck.tags(tag_names(doc.meta.tags), where), explanation = pandoc.Blocks({})}
   if #card.tags == 0 then error("No subject tags in the header of " .. where) end
 
-  -- Text before the first H2 is the definition; each H2 opens one of the layers.
-  local part = "definition"
+  -- Text before the first H2 is the explanation; each H2 opens one of the layers.
+  local part = "explanation"
   for _, block in ipairs(doc.blocks) do
     if block.t == "Header" and block.level == 2 then
       part = nil
@@ -69,7 +67,7 @@ local function read_card(doc, file)
       for _, name in ipairs(PARTS) do
         if heading:lower() == name then part = name end
       end
-      if not part then error("Unknown section '" .. heading .. "' in " .. where .. ": use Prompt, Statement or Proof") end
+      if not part then error("Unknown section '" .. heading .. "' in " .. where .. ": use Statement or Proof") end
       if card[part] then error("Two " .. heading .. " sections in " .. where) end
       card[part] = pandoc.Blocks({})
     else
@@ -80,13 +78,13 @@ local function read_card(doc, file)
     if card[name] and #card[name] == 0 then error("Empty " .. name .. " section in " .. where) end
   end
 
-  -- The definition is what a bubble shows, so it has to read as plain text.
-  card.definition:walk({
-    Math = function() error("Put equations in the Statement section, not in the definition of " .. where) end,
-    Link = function() error("The definition cannot contain links: " .. where) end,
+  -- The explanation is what a bubble shows, so it has to read as plain text.
+  card.explanation:walk({
+    Math = function() error("Put equations in the Statement section, not in the explanation of " .. where) end,
+    Link = function() error("The explanation cannot contain links: " .. where) end,
   })
-  card.text = plain(card.definition)
-  if card.text == "" and not card.statement then error("No definition or Statement section in " .. where) end
+  card.text = plain(card.explanation)
+  if card.text == "" and not card.statement then error("No explanation or Statement section in " .. where) end
   if card.proof and not card.statement then error("A Proof section needs a Statement section to prove in " .. where) end
   return card
 end
@@ -119,8 +117,16 @@ end
 
 local function raw(html) return pandoc.RawBlock("html", html) end
 
+-- The layers of a card, in the order they are shown, with the label the page
+-- gives each. The first is open in the list; the `collapsed` ones start closed.
+local LAYERS = {
+  {part = "explanation", label = "Verbal Explanation"},
+  {part = "statement", label = "Mathematical Statement", collapsed = true},
+  {part = "proof", label = "Mathematical Proof", collapsed = true},
+}
+
 -- One layer of a card. In HTML it is a native disclosure; `collapsed` layers
--- (formal text and proofs) start closed in the list when JavaScript is on.
+-- (statements and proofs) start closed in the list when JavaScript is on.
 local function layer(blocks, content, class, label, collapsed)
   if not content or #content == 0 then return end
   local inner = pandoc.Blocks({raw('<details open' .. (collapsed and ' data-collapsed' or '') .. '><summary>'
@@ -138,10 +144,9 @@ local function card_html(card)
     raw('<h2 class="deck-card-title">' .. title .. '</h2>'),
     raw('<p class="deck-card-meta">' .. deck.tag_links(card.tags) .. '</p>'),
   })
-  if card.prompt then blocks:insert(pandoc.Div(card.prompt, pandoc.Attr("", {"concept-prompt"}))) end
-  layer(blocks, card.definition, "concept-definition", "Definition", false)
-  layer(blocks, card.statement, "concept-statement", "Statement", true)
-  layer(blocks, card.proof, "concept-proof", "Proof", true)
+  for _, item in ipairs(LAYERS) do
+    layer(blocks, card[item.part], "concept-" .. item.part, item.label, item.collapsed)
+  end
   return pandoc.Div(blocks, pandoc.Attr("term-" .. card.key, {"deck-card", "concept-card"}, {
     ["data-tag"] = table.concat(card.tags, " "),
   }))
@@ -150,12 +155,12 @@ end
 -- Other formats get the same content as plain headings and paragraphs.
 local function card_plain(card)
   local blocks = pandoc.Blocks({pandoc.Header(2, card.title), pandoc.Para(table.concat(card.tags, " · "))})
-  blocks:extend(card.prompt or {})
-  blocks:extend(card.definition)
-  for _, part in ipairs({{card.statement, "Statement"}, {card.proof, "Proof"}}) do
-    if part[1] then
-      blocks:insert(pandoc.Header(3, part[2]))
-      blocks:extend(part[1])
+  for _, item in ipairs(LAYERS) do
+    local content = card[item.part]
+    if content and #content > 0 then
+      -- The explanation follows the title directly; the other layers get a heading.
+      if item.collapsed then blocks:insert(pandoc.Header(3, item.label)) end
+      blocks:extend(content)
     end
   end
   return pandoc.Div(blocks)

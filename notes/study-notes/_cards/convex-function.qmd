@@ -6,10 +6,6 @@ tags: [machine-learning, mathematics]
 A function on a convex domain whose value at a weighted average of two inputs is no greater than the same weighted average of their function values.
 Its graph lies below the line segment joining any two points on the graph.
 
-## Prompt
-
-State the definition, including the condition on the domain and the quantifiers.
-
 ## Statement
 
 Let $C\subseteq\mathbb R^d$ be convex. A function $f:C\to\mathbb R$ is **convex** if, for every $x,y\in C$ and every $t\in[0,1]$,

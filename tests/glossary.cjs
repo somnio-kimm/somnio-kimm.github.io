@@ -1,4 +1,4 @@
-// The glossary page: every study card (terms, formal definitions, results and
+// The glossary page: every study card (terms, mathematical statements, results and
 // proofs) in one deck with search, filters and flashcard study in a popup.
 const {assert, origin, run, fitsViewport} = require("./helpers.cjs");
 
@@ -32,7 +32,7 @@ async function listChecks(page, width) {
   assert.deepEqual(labels, [...labels].sort((a, b) => a.toLowerCase() < b.toLowerCase() ? -1 : 1));
   const taggedWith = tag => cards.evaluateAll((items, name) => items.filter(el => el.dataset.tag.split(" ").includes(name)).length, tag);
 
-  // Definitions start open; statements and proofs start closed.
+  // Explanations start open; statements and proofs start closed.
   assert(formal > 0);
   assert.equal(await openLayers(page).count(), layers - formal);
   // The list has no "hide answers" switch: hiding answers is what the Study popup is for.
@@ -45,9 +45,9 @@ async function listChecks(page, width) {
   }));
   assert(sizes[1].font <= 0.7 * sizes[0].font && sizes[1].height < sizes[0].height, `tag ${JSON.stringify(sizes[1])} is not clearly smaller than title ${JSON.stringify(sizes[0])}`);
 
-  // One concept is one card: the term and its formal definition are layers of it.
+  // One concept is one card: its verbal explanation and its mathematical statement are layers of it.
   const convex = page.locator("#term-convex-function");
-  assert.deepEqual(await convex.locator("summary").allTextContents(), ["Definition", "Statement"]);
+  assert.deepEqual(await convex.locator("summary").allTextContents(), ["Verbal Explanation", "Mathematical Statement"]);
   // Equations stay in Quarto's normal math pipeline.
   await page.waitForFunction(() => document.querySelector(".deck-card mjx-container"));
   assert(await cards.locator("mjx-container").count() > 10);
@@ -201,7 +201,7 @@ async function listChecks(page, width) {
   await page.goto(url, {waitUntil: "networkidle"});
   const one = page.locator("#term-convex-function");
   const small = (await one.boundingBox()).width;
-  await one.locator(".concept-definition p").first().click();
+  await one.locator(".concept-explanation p").first().click();
   const place = await page.evaluate(() => Math.round(window.scrollY));
   assert.equal(await popup.locator("#term-convex-function").isVisible(), true);
   assert.equal(await popup.locator(".deck-card").count(), 1);

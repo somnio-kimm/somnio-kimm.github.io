@@ -51,7 +51,7 @@
     // The card that an address such as #term-latent-variable names, if any.
     const cardAt = hash => cards.find(card => card.id && `#${card.id}` === hash);
     const setOpen = isOpen => cards.forEach(card => card.details.forEach(details => { details.open = isOpen(details); }));
-    // The list at rest: layers marked data-collapsed (formal text, proofs)
+    // The list at rest: layers marked data-collapsed (statements, proofs)
     // stay closed until someone opens them; the others are open.
     const openAtRest = details => !("collapsed" in details.dataset);
 
@@ -203,7 +203,7 @@
       el.slot.focus({preventScroll: true});
     }
 
-    // Opens the card's next closed layer: definition, then statement, then proof.
+    // Opens the card's next closed layer: explanation, then statement, then proof.
     function revealNext() {
       const next = current.details.find(details => !details.open);
       if (next) next.open = true;
