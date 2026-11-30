@@ -1,6 +1,7 @@
 ---
 title: stationary point
 tags: [machine-learning, mathematics]
+draft: true
 ---
 
 A point at which a differentiable scalar objective has zero gradient.

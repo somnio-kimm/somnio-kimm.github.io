@@ -1,6 +1,7 @@
 ---
 title: conditional expectation
 tags: [mathematics]
+draft: true
 ---
 
 The average of a random quantity under the distribution remaining after specified information is given.

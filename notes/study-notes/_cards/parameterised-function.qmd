@@ -1,6 +1,7 @@
 ---
 title: parameterised function
 tags: [machine-learning]
+draft: true
 ---
 
 A family of functions indexed by parameters.

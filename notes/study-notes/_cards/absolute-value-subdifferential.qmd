@@ -1,6 +1,7 @@
 ---
 title: subdifferential of absolute value at zero
 tags: [mathematics]
+draft: true
 ---
 
 The absolute value has a corner at zero, so every slope from minus one to one gives a line that touches its graph there and stays below it.

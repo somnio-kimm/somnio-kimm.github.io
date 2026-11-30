@@ -123,6 +123,17 @@
   white-space: nowrap;
 }
 .deck-tag { padding: 0.05rem 0.6rem; text-decoration: none; }
+/* "Draft" on a card that is not published yet (seen only where drafts are
+   shown): the same pill, outlined instead of filled. */
+.deck-draft {
+  padding: 0 0.6rem;
+  border: 1px dashed currentColor;
+  border-radius: 999px;
+  color: var(--bs-secondary-color);
+  font-size: 0.75rem;
+  line-height: calc(1.5em + 0.1rem - 2px); /* as tall as a subject pill, border included */
+  white-space: nowrap;
+}
 /* A chip also carries an × that takes its value off. */
 .deck-token { display: inline-flex; align-items: center; padding-left: 0.6rem; }
 .deck .deck-token button { padding: 0.05rem 0.55rem 0.05rem 0.3rem; border: 0; background: none; font-size: 0.9rem; line-height: 1.25; }

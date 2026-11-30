@@ -1,6 +1,7 @@
 ---
 title: action chunk
 tags: [robotics]
+draft: true
 ---
 
 An ordered sequence of proposed robot commands for several control steps.

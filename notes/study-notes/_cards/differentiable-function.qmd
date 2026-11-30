@@ -1,6 +1,7 @@
 ---
 title: differentiable function
 tags: [mathematics]
+draft: true
 ---
 
 A function that admits a linear approximation near the point being considered, with an error that becomes negligible relative to the input change.

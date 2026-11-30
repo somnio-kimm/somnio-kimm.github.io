@@ -1,6 +1,7 @@
 ---
 title: sampler
 tags: [machine-learning, mathematics]
+draft: true
 ---
 
 A procedure for producing draws from, or approximating draws from, a specified distribution.

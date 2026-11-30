@@ -18,6 +18,8 @@ function Pandoc(doc)
     local key = span.attributes.key
     local card = key and cards.get(key)
     if not card then error("Unknown study-card key: " .. (key or "<missing>")) end
+    -- A draft card is not on the public site, so there its term stays plain text.
+    if cards.hidden(card) then return span.content end
     local label = card.label
     local definition = span.attributes.definition or card.text
     if definition == "" then error("Card '" .. key .. "' has no definition to show in a bubble") end

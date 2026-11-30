@@ -1,6 +1,7 @@
 ---
 title: clipping
 tags: [machine-learning, mathematics]
+draft: true
 ---
 
 Replacing values outside a specified interval by its nearest endpoint.

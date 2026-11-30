@@ -1,6 +1,7 @@
 ---
 title: normalising constant
 tags: [mathematics]
+draft: true
 ---
 
 A sum or integral of unnormalised weights used to make their total probability equal one.

@@ -1,6 +1,7 @@
 ---
 title: environment dynamics
 tags: [physics, robotics]
+draft: true
 ---
 
 The rule or probability law by which a system’s state evolves, potentially depending on the current state and action.

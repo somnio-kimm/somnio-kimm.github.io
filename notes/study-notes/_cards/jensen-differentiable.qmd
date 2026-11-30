@@ -1,6 +1,7 @@
 ---
 title: "Jensen's inequality: differentiable case"
 tags: [mathematics]
+draft: true
 ---
 
 For a convex function, the function of an average is at most the average of the function: applied to the expected value, it gives no more than the expected value of its outputs.

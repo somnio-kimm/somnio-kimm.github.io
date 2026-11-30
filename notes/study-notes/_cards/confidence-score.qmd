@@ -1,6 +1,7 @@
 ---
 title: confidence score
 tags: [machine-learning, mathematics]
+draft: true
 ---
 
 A numerical score used to rank or select a model prediction.

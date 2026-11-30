@@ -10,8 +10,12 @@
 # Body: a verbal explanation, a Statement section, or both. The page labels
 #   them Verbal Explanation, Mathematical Statement and Mathematical Proof. Delete what you do not
 #   need (Proof needs Statement). No other ## headings.
+#
+# draft: true keeps the card off the public site; you still see it in
+#   `quarto preview`, marked "Draft". Delete that line to publish the card.
 title: term or name of the result
 tags: [mathematics]
+draft: true
 ---
 
 Verbal explanation: what the thing is or says, in one or two plain sentences. No equations or links here: this text appears in definition bubbles.

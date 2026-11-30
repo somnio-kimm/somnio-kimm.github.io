@@ -1,6 +1,7 @@
 ---
 title: convex function
 tags: [machine-learning, mathematics]
+draft: true
 ---
 
 A function on a convex domain whose value at a weighted average of two inputs is no greater than the same weighted average of their function values.

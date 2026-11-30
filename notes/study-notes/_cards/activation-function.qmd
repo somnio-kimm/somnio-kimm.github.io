@@ -1,6 +1,7 @@
 ---
 title: activation function
 tags: [machine-learning]
+draft: true
 ---
 
 A nonlinear function applied to a network's intermediate values, often elementwise.

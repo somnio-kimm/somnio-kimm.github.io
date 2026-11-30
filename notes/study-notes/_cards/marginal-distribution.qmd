@@ -1,6 +1,7 @@
 ---
 title: marginal distribution
 tags: [mathematics]
+draft: true
 ---
 
 The distribution of selected variables obtained from a joint distribution by summing or integrating over the other variables.

@@ -1,6 +1,7 @@
 ---
 title: probability path
 tags: [machine-learning, mathematics]
+draft: true
 ---
 
 A family of probability distributions indexed by a time-like variable.

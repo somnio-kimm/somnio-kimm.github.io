@@ -1,6 +1,7 @@
 ---
 title: cosine similarity
 tags: [mathematics]
+draft: true
 ---
 
 The dot product of two nonzero vectors divided by the product of their Euclidean lengths.

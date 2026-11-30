@@ -1,6 +1,7 @@
 ---
 title: token
 tags: [machine-learning]
+draft: true
 ---
 
 A sequence element processed by a model.

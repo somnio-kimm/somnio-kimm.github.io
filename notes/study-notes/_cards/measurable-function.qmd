@@ -1,6 +1,7 @@
 ---
 title: measurable function
 tags: [mathematics]
+draft: true
 ---
 
 A function whose preimage of every measurable output set is a measurable input event.

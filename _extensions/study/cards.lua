@@ -5,6 +5,7 @@
 --   ---
 --   title: convex function
 --   tags: [mathematics]
+--   draft: true        (optional: keeps the card off the public site)
 --   ---
 --
 --   Explanation: the idea in plain text (shown in definition bubbles).
@@ -54,7 +55,7 @@ local function read_card(doc, file)
   local title = doc.meta.title
   if not title or pandoc.utils.stringify(title) == "" then error("No title in the header of " .. where) end
   if pandoc.utils.type(title) ~= "Inlines" then title = pandoc.Inlines(pandoc.utils.stringify(title)) end
-  local card = {key = key, title = title, label = pandoc.utils.stringify(title),
+  local card = {key = key, title = title, label = pandoc.utils.stringify(title), draft = doc.meta.draft == true,
     tags = deck.tags(tag_names(doc.meta.tags), where), explanation = pandoc.Blocks({})}
   if #card.tags == 0 then error("No subject tags in the header of " .. where) end
 
@@ -115,6 +116,24 @@ function M.get(key)
   return by_key[key]
 end
 
+-- Whether this build shows draft cards. It follows the site's drafts: yes in
+-- `quarto preview` and in a render with `website: draft-mode: visible`, no in
+-- the plain `quarto render` that is published. Quarto passes the mode to its
+-- own draft filter through `param`; if it cannot be read, drafts stay hidden.
+local drafts_shown
+function M.drafts_shown()
+  if drafts_shown == nil then
+    local ok, mode = pcall(function() return _G.param("draft-mode") end)
+    drafts_shown = ok and mode == "visible"
+  end
+  return drafts_shown
+end
+
+-- A draft card in a build that does not show drafts: not on the page, no bubble.
+function M.hidden(card)
+  return card.draft and not M.drafts_shown()
+end
+
 local function raw(html) return pandoc.RawBlock("html", html) end
 
 -- The layers of a card, in the order they are shown, with the label the page
@@ -142,7 +161,9 @@ local function card_html(card)
   local title = pandoc.write(pandoc.Pandoc({pandoc.Plain(card.title)}), "html"):gsub("\n$", "")
   local blocks = pandoc.Blocks({
     raw('<h2 class="deck-card-title">' .. title .. '</h2>'),
-    raw('<p class="deck-card-meta">' .. deck.tag_links(card.tags) .. '</p>'),
+    -- Where drafts are shown, a draft card says so.
+    raw('<p class="deck-card-meta">' .. (card.draft and '<span class="deck-draft">Draft</span>' or '')
+      .. deck.tag_links(card.tags) .. '</p>'),
   })
   for _, item in ipairs(LAYERS) do
     layer(blocks, card[item.part], "concept-" .. item.part, item.label, item.collapsed)
@@ -166,17 +187,21 @@ local function card_plain(card)
   return pandoc.Div(blocks)
 end
 
--- Replaces `::: {.glossary-cards}` with every card, A–Z, and the deck controls.
+-- Replaces `::: {.glossary-cards}` with the cards, A–Z, and the deck controls.
+-- Draft cards are left out unless this build shows drafts.
 function M.page()
   local html = quarto.doc.is_format("html:js")
   local list, all_tags, per_tag = pandoc.Blocks({}), {}, {}
   for _, card in ipairs(M.all()) do
-    for _, tag in ipairs(card.tags) do
-      all_tags[#all_tags + 1] = tag
-      per_tag[tag] = (per_tag[tag] or 0) + 1
+    if not M.hidden(card) then
+      for _, tag in ipairs(card.tags) do
+        all_tags[#all_tags + 1] = tag
+        per_tag[tag] = (per_tag[tag] or 0) + 1
+      end
+      list:insert(html and card_html(card) or card_plain(card))
     end
-    list:insert(html and card_html(card) or card_plain(card))
   end
+  if #list == 0 then return pandoc.Div({pandoc.Para("No cards yet.")}, pandoc.Attr("", {"deck-none"})) end
   if not html then return pandoc.Div(list) end
 
   local tag_values = {}
@@ -188,7 +213,7 @@ function M.page()
     raw(deck.controls({
       name = "glossary",
       search_label = "Search cards",
-      placeholder = "Search " .. #list .. " cards",
+      placeholder = "Search " .. #list .. (#list == 1 and " card" or " cards"),
       facets = {
         {key = "tag", label = "Subject", all = "All", total = #list, values = tag_values},
       },

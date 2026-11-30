@@ -1,6 +1,7 @@
 ---
 title: geometric decay
 tags: [mathematics]
+draft: true
 ---
 
 A sequence of nonnegative weights in which each successive weight is multiplied by the same factor smaller than one.

@@ -1,6 +1,7 @@
 ---
 title: automatic differentiation
 tags: [machine-learning, mathematics]
+draft: true
 ---
 
 Computing derivatives of a program by combining the derivative rules of its elementary operations through the chain rule.

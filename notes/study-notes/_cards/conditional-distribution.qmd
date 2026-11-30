@@ -1,6 +1,7 @@
 ---
 title: conditional distribution
 tags: [mathematics]
+draft: true
 ---
 
 A distribution describing a random quantity given specified information, on conditioning events or values for which it is defined.

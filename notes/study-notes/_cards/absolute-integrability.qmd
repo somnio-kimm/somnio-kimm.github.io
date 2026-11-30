@@ -1,6 +1,7 @@
 ---
 title: absolute integrability
 tags: [mathematics]
+draft: true
 ---
 
 A random quantity is absolutely integrable when its expected absolute value is finite.

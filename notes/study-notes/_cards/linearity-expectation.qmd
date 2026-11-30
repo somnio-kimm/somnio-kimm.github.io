@@ -1,6 +1,7 @@
 ---
 title: linearity of expectation
 tags: [mathematics]
+draft: true
 ---
 
 The expectation of a weighted sum of random variables is the same weighted sum of their expectations, whether or not the variables are independent.

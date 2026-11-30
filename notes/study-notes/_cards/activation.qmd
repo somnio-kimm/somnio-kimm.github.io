@@ -1,6 +1,7 @@
 ---
 title: activation
 tags: [machine-learning]
+draft: true
 ---
 
 An intermediate value computed by a network for a particular input, as distinct from a learned parameter.

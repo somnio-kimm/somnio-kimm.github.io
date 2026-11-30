@@ -1,6 +1,7 @@
 ---
 title: learned feature vector
 tags: [machine-learning]
+draft: true
 ---
 
 A numerical description whose coordinates are produced or adjusted through learning for an objective.

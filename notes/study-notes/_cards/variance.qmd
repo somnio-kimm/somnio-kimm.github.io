@@ -1,6 +1,7 @@
 ---
 title: variance
 tags: [mathematics]
+draft: true
 ---
 
 The expected squared deviation of a random quantity from its mean, when this quantity exists.

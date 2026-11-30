@@ -1,6 +1,7 @@
 ---
 title: posterior distribution
 tags: [machine-learning, mathematics]
+draft: true
 ---
 
 The conditional distribution of unknown parameters or latent variables after incorporating specified observations under a model.

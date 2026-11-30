@@ -1,6 +1,7 @@
 ---
 title: marginalisation
 tags: [mathematics]
+draft: true
 ---
 
 Summing or integrating a joint distribution over variables that are not retained.

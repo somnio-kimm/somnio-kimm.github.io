@@ -1,6 +1,7 @@
 ---
 title: subgradient and subdifferential
 tags: [mathematics]
+draft: true
 ---
 
 A subgradient of a convex function at a point is the slope of a line, or plane, that touches the graph there and stays at or below it everywhere.

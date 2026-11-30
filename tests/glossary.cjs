@@ -342,7 +342,26 @@ async function flashcardChecks(page, width) {
   }
 }
 
+// A card with `draft: true` is only on a site rendered with draft-mode: visible
+// (pass --drafts for that render), where it carries a "Draft" pill.
+const drafts = process.argv.includes("--drafts");
+
 run(async ({each, noScript}) => {
+  let published = 0;
+  await noScript(drafts ? "draft cards are marked" : "the public render shows no draft card", async page => {
+    await page.goto(url);
+    published = await page.locator(".deck-card").count();
+    const marked = await page.locator(".deck-card:has(.deck-draft)").count();
+    if (!drafts) assert.equal(marked, 0, `${marked} draft cards are on the public page`);
+    // With nothing to show, the page says so and has no controls.
+    assert.equal(await page.getByText("No cards yet.").count(), published === 0 ? 1 : 0);
+    if (published === 0) assert.equal(await page.locator(".deck-controls").count(), 0);
+  });
+  // The checks below use cards by name, so they need those cards on the page.
+  if (!drafts && published < 72) {
+    console.log(`SKIP full checks: ${published} published cards. Run with --drafts on a draft-mode: visible render.`);
+    return;
+  }
   await each("cards, layers, search, filters, menus, deep links, flashcards, layout, print", async (page, width) => {
     await listChecks(page, width);
     await flashcardChecks(page, width);

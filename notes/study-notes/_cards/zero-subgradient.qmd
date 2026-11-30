@@ -1,6 +1,7 @@
 ---
 title: zero subgradient and a global minimum
 tags: [mathematics]
+draft: true
 ---
 
 A convex function reaches its global minimum exactly where zero is one of its subgradients, that is, where a flat line supports the graph.

@@ -65,6 +65,7 @@ Rules, all checked at render time with a message naming the card's file:
 
 - The file name is the key: lowercase letters, digits, and hyphens, then `.qmd`. It is what notes refer to, and the card's link is `glossary.html#term-KEY`. Two cards cannot share a key, because two files cannot share a name.
 - Put a title that contains a colon in quotes: `title: "Jensen's inequality: differentiable case"`.
+- `draft: true` in the header keeps a card off the public site. `quarto preview`, and a render with `website: draft-mode: visible`, still show it, marked "Draft". Delete the line to publish the card. On the public site a note's bubble for a draft card is plain text, and with no published card the page says "No cards yet."
 - A card needs an explanation or a Statement section. A Proof section needs a Statement section to prove. No other `##` headings are allowed.
 - A lemma, proposition, or theorem is written like any other card; put its usual name in the title.
 - `tags` name study-note subject folders: `mathematics`, `machine-learning`, `robotics`, `physics`, `computer-hardware`, `computer-software`. At least one is required.
@@ -109,8 +110,8 @@ Without JavaScript and in print the definition is shown inline; other formats ge
 Render the site, serve `_site` over HTTP, and with `playwright-core` available to Node run:
 
 ```sh
-node tests/glossary.cjs http://127.0.0.1:8765          # the glossary page
-node tests/glossary.cjs http://127.0.0.1:8765 --drafts # same, on a site rendered with draft-mode: visible
+node tests/glossary.cjs http://127.0.0.1:8765          # the public render: no draft card on the page; the full checks run only once the cards they name are published
+node tests/glossary.cjs http://127.0.0.1:8765 --drafts # the full checks, on a site rendered with draft-mode: visible
 node tests/study-terms.cjs http://127.0.0.1:8765       # definition bubbles; needs draft-mode: visible while the notes are drafts
 ```
 

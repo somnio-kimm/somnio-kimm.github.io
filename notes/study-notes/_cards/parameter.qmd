@@ -1,6 +1,7 @@
 ---
 title: model parameter
 tags: [machine-learning]
+draft: true
 ---
 
 A value that selects a model's behaviour, such as a learned weight or bias.

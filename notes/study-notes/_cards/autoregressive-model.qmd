@@ -1,6 +1,7 @@
 ---
 title: autoregressive model
 tags: [machine-learning, mathematics]
+draft: true
 ---
 
 A probability model that factorises a joint distribution into conditional distributions, each conditioned on earlier variables in a chosen order.

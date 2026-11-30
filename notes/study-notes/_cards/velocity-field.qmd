@@ -1,6 +1,7 @@
 ---
 title: velocity field
 tags: [machine-learning, mathematics]
+draft: true
 ---
 
 A function assigning a local direction and rate of change to each position and time.

@@ -1,6 +1,7 @@
 ---
 title: finite expectation
 tags: [mathematics]
+draft: true
 ---
 
 The expectation of a random variable is its probability-weighted average value.

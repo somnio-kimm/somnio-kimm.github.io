@@ -1,6 +1,7 @@
 ---
 title: affine map
 tags: [mathematics]
+draft: true
 ---
 
 A transformation consisting of a linear map followed by a translation.

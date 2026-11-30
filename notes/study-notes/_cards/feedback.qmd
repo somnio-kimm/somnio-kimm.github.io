@@ -1,6 +1,7 @@
 ---
 title: feedback
 tags: [physics, robotics]
+draft: true
 ---
 
 Information measured from a system and used to update subsequent decisions about that system.

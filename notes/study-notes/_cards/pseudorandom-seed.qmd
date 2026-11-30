@@ -1,6 +1,7 @@
 ---
 title: pseudorandom seed
 tags: [computer-software]
+draft: true
 ---
 
 A value used to initialise a deterministic random-number generator.

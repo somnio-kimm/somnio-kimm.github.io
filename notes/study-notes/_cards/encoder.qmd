@@ -1,6 +1,7 @@
 ---
 title: encoder
 tags: [machine-learning]
+draft: true
 ---
 
 A function or model component that maps an input into a representation used by subsequent computation.

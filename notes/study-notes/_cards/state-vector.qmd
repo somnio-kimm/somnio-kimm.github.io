@@ -1,6 +1,7 @@
 ---
 title: state vector
 tags: [mathematics, physics, robotics]
+draft: true
 ---
 
 Coordinates representing the information a dynamical model uses to specify subsequent evolution, or its probability law, given future inputs.
