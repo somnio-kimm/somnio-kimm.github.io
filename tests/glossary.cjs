@@ -32,7 +32,7 @@ async function listChecks(page, width) {
   assert.deepEqual(labels, [...labels].sort((a, b) => a.toLowerCase() < b.toLowerCase() ? -1 : 1));
   const taggedWith = tag => cards.evaluateAll((items, name) => items.filter(el => el.dataset.tag.split(" ").includes(name)).length, tag);
 
-  // Explanations start open; statements and proofs start closed.
+  // Explanations start open; every headed section (statements, proofs, ...) starts closed.
   assert(formal > 0);
   assert.equal(await openLayers(page).count(), layers - formal);
   // The list has no "hide answers" switch: hiding answers is what the Study popup is for.
@@ -47,14 +47,13 @@ async function listChecks(page, width) {
 
   // One concept is one card: its verbal explanation and its mathematical statement are layers of it.
   const convex = page.locator("#term-convex-function");
-  assert.deepEqual(await convex.locator("summary").allTextContents(), ["Verbal Explanation", "Mathematical Statement"]);
+  // The explanation has no label and no toggle: it is simply under the title.
+  assert.deepEqual(await convex.locator("summary").allTextContents(), ["Statement"]);
+  assert.equal(await convex.locator(".concept-explanation").isVisible(), true);
+  assert.equal(await page.locator(".concept-explanation details").count(), 0);
   // Equations stay in Quarto's normal math pipeline.
   await page.waitForFunction(() => document.querySelector(".deck-card mjx-container"));
   assert(await cards.locator("mjx-container").count() > 10);
-  // A proof always comes with the statement it proves.
-  const proofs = await page.locator(".deck-card:has(.concept-proof)").count();
-  assert(proofs > 0);
-  assert.equal(await page.locator(".deck-card:has(.concept-proof):has(.concept-statement)").count(), proofs);
   // Statement and proof open separately, and the open card takes the whole row.
   const result = page.locator("#term-absolute-value-subdifferential");
   const narrow = (await result.boundingBox()).width;
@@ -219,7 +218,8 @@ async function listChecks(page, width) {
   await page.keyboard.press("Escape");
   assert.equal(await popup.isVisible(), false);
   assert.equal(await page.locator(".deck-list #term-convex-function").count(), 1);
-  assert.deepEqual(await one.locator("details").evaluateAll(items => items.map(el => el.open)), [true, false]);
+  assert.deepEqual(await one.locator("details").evaluateAll(items => items.map(el => el.open)), [false]);
+  assert.equal(await one.locator(".concept-explanation").isVisible(), true);
   assert.equal(await page.evaluate(() => Math.round(window.scrollY)), place);
   // The title is a link, so the keyboard opens the card too.
   await one.locator(".deck-card-link").press("Enter");
@@ -228,7 +228,7 @@ async function listChecks(page, width) {
   // A layer's own toggle still opens it in the list, without the popup.
   await one.locator(".concept-statement summary").click();
   assert.equal(await popup.isVisible(), false);
-  assert.deepEqual(await one.locator("details").evaluateAll(items => items.map(el => el.open)), [true, true]);
+  assert.deepEqual(await one.locator("details").evaluateAll(items => items.map(el => el.open)), [true]);
   await one.locator(".concept-statement summary").click();
 
   // The subjects of a card stay on one line; the row scrolls sideways when they do not fit.
@@ -284,6 +284,7 @@ async function flashcardChecks(page, width) {
   if (width !== 1440) assert.equal(Math.round(box.width), screen.width, "on a phone the popup is the whole screen");
   assert.equal(await status(page), `Card 1 of ${size}`);
   assert.equal(await page.locator(".deck-current details[open]").count(), 0, "a card starts with its answers hidden");
+  assert.equal(await page.locator(".deck-current .concept-explanation").isVisible(), false, "the explanation is hidden too");
   assert.equal(await popup.getByText("Keys:").count(), 0, "the popup does not list the keyboard shortcuts");
   // While studying, the count, the progress bar and the × have their own line above the card.
   const [headRow, studyTitle] = [await popup.locator(".deck-study-head").boundingBox(), await popup.locator(".deck-card-title").boundingBox()];
@@ -293,7 +294,8 @@ async function flashcardChecks(page, width) {
   assert.deepEqual(await answers(), ["Learning", "Mastered"]);
 
   // Mouse or touch: each click on the card turns over one more layer. "Learning" brings the card back at the end.
-  const closed = () => popup.locator(".deck-current details:not([open])").count();
+  // Hidden layers: the explanation first, then each closed section.
+  const closed = () => popup.locator(".deck-current :is(.concept-explanation[hidden], details:not([open]))").count();
   for (let left = await closed(); left > 0; left--) {
     await popup.locator(".deck-current h2").click();
     assert.equal(await closed(), left - 1);

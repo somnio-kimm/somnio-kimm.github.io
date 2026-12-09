@@ -25,11 +25,10 @@ Each card is its own file in `_cards/`, named after its key: `_cards/latent-vari
 To add a card, copy `_cards/_template.md` to `_cards/KEY.qmd` and fill it in; the page sorts all cards by title.
 The template ends in `.md`, so it is not read as a card.
 
-The title is the cue: a noun phrase naming the term or result. Below it, a card says the same thing at up to three levels of detail. There are no card types.
+The title is the cue: a noun phrase naming the term or result. Below it, a card is a stack of layers. Every part is optional, and there are no card types.
 
-- **Verbal Explanation** (no heading): what the thing is or says, in plain sentences. This is the text before the first heading; definition bubbles show it. Every card used as a bubble needs one.
-- **Mathematical Statement** (`## Statement`): the same idea in math, with every assumption. This is where a mathematical definition, or a claim such as a lemma or theorem, goes.
-- **Mathematical Proof** (`## Proof`): the proof of the claim.
+- **Explanation** (no heading): what the thing is or says. This is everything before the first heading. The card shows all of it, tables and `$$` math included, directly under the title, with no label and no toggle. Definition bubbles show only its opening words: the text up to the first table, `$$` block, list, code or picture. Every card used as a bubble needs some.
+- **Any `##` section**: each `##` heading, such as `## Statement`, `## Proof` or `## Example`, starts a layer of its own, labelled with the heading as written and shown in the order of the file. All of them work the same way.
 
 The smallest card is a title, its subjects, and an explanation:
 
@@ -42,7 +41,7 @@ tags: [mathematics, machine-learning]
 What the thing is, in one or two plain sentences.
 ```
 
-A fuller card adds a mathematical statement and a proof, each under its own heading:
+A fuller card adds headed sections, for example a mathematical statement and a proof:
 
 ```markdown
 ---
@@ -61,21 +60,28 @@ The same idea in math, with $inline$ or $$display$$ math.
 The proof in paragraphs, equations, or lists.
 ```
 
-Rules, all checked at render time with a message naming the card's file:
+Rules (the ones about the file name and tags are checked at render time, with a message naming the card's file):
 
 - The file name is the key: lowercase letters, digits, and hyphens, then `.qmd`. It is what notes refer to, and the card's link is `glossary.html#term-KEY`. Two cards cannot share a key, because two files cannot share a name.
 - Put a title that contains a colon in quotes: `title: "Jensen's inequality: differentiable case"`.
 - `draft: true` in the header keeps a card off the public site. `quarto preview`, and a render with `website: draft-mode: visible`, still show it, marked "Draft". Delete the line to publish the card. On the public site a note's bubble for a draft card is plain text, and with no published card the page says "No cards yet."
-- A card needs an explanation or a Statement section. A Proof section needs a Statement section to prove. No other `##` headings are allowed.
+- Nothing is required. Without a title the key is used (`classical-mechanics` shows as "classical mechanics"); without tags the card is under no subject; an empty section is left out.
 - A lemma, proposition, or theorem is written like any other card; put its usual name in the title.
-- `tags` name study-note subject folders: `mathematics`, `machine-learning`, `robotics`, `physics`, `computer-hardware`, `computer-software`. At least one is required.
+- `tags` name study-note subject folders: `mathematics`, `machine-learning`, `robotics`, `physics`, `computer-hardware`, `computer-software`.
 - Start titles with a lowercase letter unless they begin with a name.
-- The explanation appears in bubbles, so it has no equations and no links.
+- Bubbles are plain text: a link in the opening words shows only its text, and inline `$math$` shows as its source.
 - Put every assumption and quantifier in the Statement section so it stands alone, and keep the proof readable whether or not the statement is open.
 - Cards are plain Markdown and math. Shortcodes and `[[wikilinks]]` are not processed inside them.
 - When a concept has both a plain definition and a formal one, write one card: the plain one as the explanation, the formal one in the Statement section.
 
-A card file is not a page, so `quarto preview` on it fails with "No output created" (Quarto skips folders whose names start with `_`). To see a card, preview `notes/study-notes/glossary.qmd`. `_cards/_metadata.yml` turns off the editor's render-on-save for card files, so saving a card does not start that preview.
+### Previewing one card
+
+A card file is not a page, so `quarto preview` on it, and the editor's Preview button, fail with "No output created" (Quarto skips folders whose names start with `_`). Instead:
+
+- **In VS Code:** with the card open, press `Cmd+Shift+B` (the task "Preview this study card" in `.vscode/tasks.json`).
+- **In a terminal:** `_extensions/study/preview-card.sh notes/study-notes/_cards/KEY.qmd` (or just `KEY`).
+
+Either opens that card alone in the browser, laid out as in the glossary, drafts included, and refreshes about a second after each save. Ctrl+C in the terminal stops it. It renders a one-page copy on local disk (under `$TMPDIR/study-card-preview/`), not the glossary or the site, so it takes a few seconds. To see every card together, preview `notes/study-notes/glossary.qmd`. `_cards/_metadata.yml` turns off the editor's render-on-save for card files.
 
 ## Using a card in a note
 
@@ -96,12 +102,12 @@ Without JavaScript and in print the definition is shown inline; other formats ge
 
 ## The glossary page
 
-- **Layers.** A card shows its explanation; the statement and the proof start closed and open one by one. While one of those is open, the card takes the full width.
+- **Layers.** A card shows its explanation directly under the title; every headed section (statement, proof, or any other) starts closed and opens one by one. While one of those is open, the card takes the full width.
 - **One card, large.** Clicking a card (anywhere but a subject or a layer's toggle), or its title from the keyboard, opens that card alone in a popup with every layer open. Its subjects stay on one line and scroll sideways if there are many.
 - **Controls.** The page has no sidebar. One row above the cards holds the search box, the **Subject** menu, and the **Study** button. The menu closes on Escape or a click outside it.
 - **Search and filters.** Search covers all text on a card, including closed layers. The Subject menu lists every subject with its number of cards, and its button shows how many are chosen. The button never changes width, so the search box keeps its length. Several subjects can be on at once (a card needs any of them), and the menu stays open while you pick. A subject that would add no cards is disabled. While a subject is chosen, a line under the row shows each one as a small chip with an × that takes it off; the line stays one line and scrolls sideways. *All* in the menu takes every subject off. There is no count of cards and no clear button. A subject on a card filters by it.
 - **Links.** The state is in the URL: `glossary.html?tag=mathematics,physics&search=latent`. `#term-latent-variable` opens that card in the popup with every layer, also when the filter hides it in the list. The search parameter is `search`, not `q`: Quarto's site search owns `q` and removes it on load.
-- **Flashcard study.** The Study button (an icon of two cards) opens a popup over the page (the whole screen on a phone) that shows the filtered cards one at a time in random order, answers hidden. The page behind keeps its place; ×, Esc, or a click beside the popup closes it. At the end, *Study again* repeats the same cards. A click on the card (or Space) turns over its next layer: explanation, then statement, then proof. Each card has two answers, **Learning** and **Mastered**; a card marked Learning returns at the end of the round. Keys: Space next layer, `1` Learning, `2` Mastered, Esc close. Nothing is stored: every round asks all the shown cards.
+- **Flashcard study.** The Study button (an icon of two cards) opens a popup over the page (the whole screen on a phone) that shows the filtered cards one at a time in random order, answers hidden, the explanation included. The page behind keeps its place; ×, Esc, or a click beside the popup closes it. At the end, *Study again* repeats the same cards. A click on the card (or Space) turns over its next layer: explanation, then each section in the order of the file. Each card has two answers, **Learning** and **Mastered**; a card marked Learning returns at the end of the round. Keys: Space next layer, `1` Learning, `2` Mastered, Esc close. Nothing is stored: every round asks all the shown cards.
 - **Related notes.** The glossary does not list the notes that annotate a card. The link is still recorded: `_wiki/build_index.py` keeps each note's `.term` annotations as `terms` in the wiki index.
 - **Without JavaScript and in print**, every card is listed with all layers open.
 

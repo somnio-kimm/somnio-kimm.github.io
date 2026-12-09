@@ -3,13 +3,15 @@
 # lowercase letters, digits and hyphens (latent-variable.qmd -> latent-variable).
 # This file ends in .md, so it is not read as a card.
 #
+# Everything is optional: delete what you do not need.
 # title: the cue, a noun phrase naming the term or result. Lowercase unless it
-#   starts with a name; quote it if it has a colon.
-# tags: one or more of mathematics, machine-learning, robotics, physics,
+#   starts with a name; quote it if it has a colon. Without it, the key is used.
+# tags: any of mathematics, machine-learning, robotics, physics,
 #   computer-hardware, computer-software.
-# Body: a verbal explanation, a Statement section, or both. The page labels
-#   them Verbal Explanation, Mathematical Statement and Mathematical Proof. Delete what you do not
-#   need (Proof needs Statement). No other ## headings.
+# Body: the text before the first heading is the explanation, shown right
+#   under the title with no label. Each ##
+#   heading (## Statement, ## Proof, ## Example, ...) starts a layer of its
+#   own, labelled as you wrote it and shown in this order.
 #
 # draft: true keeps the card off the public site; you still see it in
 #   `quarto preview`, marked "Draft". Delete that line to publish the card.
@@ -18,7 +20,7 @@ tags: [mathematics]
 draft: true
 ---
 
-Verbal explanation: what the thing is or says, in one or two plain sentences. No equations or links here: this text appears in definition bubbles.
+Explanation: what the thing is or says, in one or two plain sentences. Definition bubbles show these opening words, up to the first table or $$ math you add below them.
 
 ## Statement
 

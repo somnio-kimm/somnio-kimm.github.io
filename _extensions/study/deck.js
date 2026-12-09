@@ -47,6 +47,8 @@
       text: normalise(`${element.id} ${element.textContent}`),
       values: Object.fromEntries(facets.map(facet => [facet.key, (element.dataset[facet.key] || "").split(" ")])),
       details: [...element.querySelectorAll("details")],
+      // Shown as it is everywhere but in a study session, where it is the first answer.
+      explanation: element.querySelector(".concept-explanation"),
     }));
     // The card that an address such as #term-latent-variable names, if any.
     const cardAt = hash => cards.find(card => card.id && `#${card.id}` === hash);
@@ -141,6 +143,7 @@
       current.element.classList.remove("deck-current");
       place.replaceWith(current.element);
       current.details.forEach(details => { details.open = openAtRest(details); });
+      if (current.explanation) current.explanation.hidden = false;
       current = null;
     }
 
@@ -150,6 +153,7 @@
       current = card;
       card.element.hidden = false; // a link can name a card that the filter hides
       card.details.forEach(details => { details.open = open; });
+      if (card.explanation) card.explanation.hidden = !open;
       card.element.classList.add("deck-current");
       card.element.replaceWith(place);
       el.slot.append(card.element);
@@ -203,8 +207,13 @@
       el.slot.focus({preventScroll: true});
     }
 
-    // Opens the card's next closed layer: explanation, then statement, then proof.
+    // Turns over the card's next hidden layer: the explanation, then each
+    // section in the order of the card.
     function revealNext() {
+      if (current.explanation?.hidden) {
+        current.explanation.hidden = false;
+        return;
+      }
       const next = current.details.find(details => !details.open);
       if (next) next.open = true;
     }
