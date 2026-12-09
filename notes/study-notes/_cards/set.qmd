@@ -1,0 +1,16 @@
+---
+title: set
+tags: [mathematics]
+draft: true
+---
+
+A set is a collection of distinct objects.
+
+## Statement
+
+$$
+\begin{aligned}
+A \subset B &\iff \forall x \, (x \in A \implies x \in B) \\
+A = B &\iff A \subset B \land B \subset A
+\end{aligned}
+$$

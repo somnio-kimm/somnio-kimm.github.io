@@ -1,0 +1,13 @@
+---
+title: classical mechanics
+tags: [physics]
+draft: true
+---
+
+Classical mechanics tries to answer one question: given where objects are now, and what pushes on them, where will they be in the future? 
+
+| Area | What it answers |
+|------|-----------------|
+| Newtonian | Forces lead to accelerations, and accelerations lead to the path |
+| Lagrangian | How to get equations of motion when forces are awkward to write down, such as constraints, joints and odd coordinates |
+| Hamiltonian | Motion as flow through the space of states |
