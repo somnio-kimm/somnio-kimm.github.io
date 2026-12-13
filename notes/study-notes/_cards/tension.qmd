@@ -1,0 +1,19 @@
+---
+title: tension
+tags: [physics]
+draft: true
+---
+
+Tension is the pull that a taut rope, string, cable or chain gives whatever it is tied to. It acts along the rope, pointing from the object toward the rope. A rope can pull but cannot push.
+
+## Definition
+
+Imagine cutting the rope at a point $P$. The tension $T(P) \ge 0$ is the magnitude of the force that the piece on one side of $P$ exerts on the piece on the other side. That force acts along the rope. Where the rope is tied to a body, the rope pulls on the body with force
+
+$$
+\mathbf T = T\,\hat{\mathbf u}
+$$
+
+where $\hat{\mathbf u}$ is the unit vector from the body along the rope.
+
+Tension is a constraint force: its size is whatever keeps the rope at its fixed length. If that would need $T < 0$, the rope goes slack instead.

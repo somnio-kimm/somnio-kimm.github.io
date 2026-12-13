@@ -1,0 +1,26 @@
+---
+title: smooth function
+tags: [mathematics]
+draft: true
+---
+
+A function is smooth if it can be differentiated any number of times: its derivative exists, the derivative of that exists, and so on without end.
+
+## Definition
+
+For a real function $f$ on an open interval $I$:
+
+$$
+f \in C^\infty(I) \iff \forall k \ge 1: \ f \in C^k(I)
+$$
+
+Such an $f$ is called smooth.
+
+## Example
+
+- Smooth on $\mathbb R$: polynomials, $\sin$, $\cos$, $\exp$.
+- Not smooth: $\lvert t \rvert$, which has no derivative at 0.
+
+## Caution
+
+Some texts use "smooth" loosely for "differentiable as many times as needed here". In this glossary it means $C^\infty$.

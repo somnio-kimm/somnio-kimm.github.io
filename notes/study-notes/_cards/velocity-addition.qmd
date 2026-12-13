@@ -1,0 +1,30 @@
+---
+title: velocity addition
+tags: [physics]
+draft: true
+---
+
+When one frame moves relative to another without rotating, a body's velocity in the first frame is its velocity in the second plus the velocity of the second frame. The same holds for positions and for accelerations.
+
+## Claim
+
+Let $S$ and $S'$ share one clock and have parallel, non-rotating axes. Let $\mathbf R(t)$ be the position of the origin $O'$ of $S'$ in $S$, with $\mathbf V = \dot{\mathbf R}$ and $\mathbf A = \ddot{\mathbf R}$. For a body at $P$ with position $\mathbf r$ in $S$ and $\mathbf r'$ in $S'$:
+
+$$
+\mathbf r = \mathbf r' + \mathbf R, \qquad \mathbf v = \mathbf v' + \mathbf V, \qquad \mathbf a = \mathbf a' + \mathbf A
+$$
+
+## Proof
+
+$$
+\begin{aligned}
+\mathbf r = \overrightarrow{OP} &= \overrightarrow{OO'} + \overrightarrow{O'P} = \mathbf R + \mathbf r' && \text{(arrows add)} \\
+\mathbf v = \dot{\mathbf r} &= \dot{\mathbf R} + \dot{\mathbf r}' = \mathbf V + \mathbf v' && \text{(sum rule, in the shared fixed basis)} \\
+\mathbf a = \dot{\mathbf v} &= \dot{\mathbf V} + \dot{\mathbf v}' = \mathbf A + \mathbf a' && \text{(the same step again)}
+\end{aligned}
+$$
+
+## Where the assumptions are used
+
+- Shared clock: both frames differentiate with respect to the same $t$.
+- No rotation: the basis vectors of $S'$ are constant in $S$, so $\dot{\mathbf r}'$ computed in $S$ equals $\mathbf v'$. With rotation, differentiating $\mathbf r'$ gives extra terms.

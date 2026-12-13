@@ -1,0 +1,19 @@
+---
+title: Newton's first law
+tags: [physics]
+draft: true
+---
+
+Newton's first law says that inertial frames exist: there is a frame of reference in which every body that nothing pushes or pulls keeps a constant velocity. It tells you where the other two laws may be used.
+
+## Statement
+
+$$
+\exists \text{ frame } S: \quad \forall \text{ free body}, \ \forall t: \quad \mathbf a(t) = \mathbf 0 \ \text{ in } S
+$$
+
+Such a frame is an inertial frame.
+
+## Why it is not a special case of the second law
+
+Setting $\mathbf F_{\text{net}} = \mathbf 0$ in $m\mathbf a = \mathbf F_{\text{net}}$ gives $\mathbf a = \mathbf 0$, but the second law is only claimed in an inertial frame. The first law is what says such a frame exists.

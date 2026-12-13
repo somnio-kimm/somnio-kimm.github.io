@@ -1,0 +1,30 @@
+---
+title: equality of sets
+tags: [mathematics]
+draft: true
+---
+
+Two sets are equal when they have exactly the same elements. In practice this is proved in two halves: each set is a subset of the other.
+
+## Definition
+
+$$
+A = B \iff \forall x \, (x \in A \iff x \in B)
+$$
+
+## Claim
+
+$$
+A = B \iff A \subseteq B \ \land \ B \subseteq A
+$$
+
+## Proof
+
+$$
+\begin{aligned}
+A = B &\iff \forall x \, (x \in A \iff x \in B) \\
+&\iff \forall x \, \big((x \in A \implies x \in B) \land (x \in B \implies x \in A)\big) \\
+&\iff \forall x \, (x \in A \implies x \in B) \ \land \ \forall x \, (x \in B \implies x \in A) \\
+&\iff A \subseteq B \ \land \ B \subseteq A
+\end{aligned}
+$$

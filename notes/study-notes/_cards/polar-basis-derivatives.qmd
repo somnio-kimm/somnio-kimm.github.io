@@ -1,0 +1,32 @@
+---
+title: time derivatives of the polar basis vectors
+tags: [mathematics]
+draft: true
+---
+
+As a body moves around the centre, its polar basis vectors turn with it. Each one changes at a rate equal to the angular speed, in the direction of the other.
+
+## Claim
+
+Let $\theta(t)$ be differentiable. Then
+
+$$
+\dot{\mathbf e}_r = \dot\theta\,\mathbf e_\theta, \qquad \dot{\mathbf e}_\theta = -\dot\theta\,\mathbf e_r
+$$
+
+## Proof
+
+$\mathbf e_x, \mathbf e_y$ are constant, so only $\theta$ depends on time. By the chain rule:
+
+$$
+\begin{aligned}
+\dot{\mathbf e}_r &= \frac{d}{dt}\big(\cos\theta\,\mathbf e_x + \sin\theta\,\mathbf e_y\big)
+= \dot\theta\,\big(-\sin\theta\,\mathbf e_x + \cos\theta\,\mathbf e_y\big) = \dot\theta\,\mathbf e_\theta \\
+\dot{\mathbf e}_\theta &= \frac{d}{dt}\big(-\sin\theta\,\mathbf e_x + \cos\theta\,\mathbf e_y\big)
+= \dot\theta\,\big(-\cos\theta\,\mathbf e_x - \sin\theta\,\mathbf e_y\big) = -\dot\theta\,\mathbf e_r
+\end{aligned}
+$$
+
+## Example
+
+With $\dot\theta = 2$ radians per second: $\dot{\mathbf e}_r = 2\,\mathbf e_\theta$ and $\dot{\mathbf e}_\theta = -2\,\mathbf e_r$.

@@ -1,0 +1,21 @@
+---
+title: force
+tags: [physics]
+draft: true
+---
+
+A force is a push or pull that one body exerts on another. It has a size and a direction, so it is a vector.
+
+## Definition
+
+A force is a vector $\mathbf F$ given by:
+
+- the body it acts on, and the body that exerts it;
+- its magnitude $\lVert \mathbf F \rVert$, in newtons: $1\ \mathrm N = 1\ \mathrm{kg\,m/s^2}$;
+- its direction.
+
+Its measurable effect: in an inertial frame, a body of mass $m$ on which $\mathbf F$ is the only force has
+
+$$
+\mathbf a = \frac{\mathbf F}{m}
+$$

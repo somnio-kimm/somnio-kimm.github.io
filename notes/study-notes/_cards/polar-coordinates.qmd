@@ -1,0 +1,27 @@
+---
+title: polar coordinates
+tags: [mathematics]
+draft: true
+---
+
+Polar coordinates name a point of the plane by its distance from a chosen centre and the angle of its direction, instead of by horizontal and vertical distances. They suit motion around a centre.
+
+## Definition
+
+Fix a centre $O$ and an orthonormal basis $\mathbf e_x, \mathbf e_y$. A point with Cartesian coordinates $(x, y) \ne (0, 0)$ has polar coordinates $(r, \theta)$ with
+
+$$
+x = r\cos\theta, \qquad y = r\sin\theta, \qquad r = \sqrt{x^2 + y^2} > 0
+$$
+
+$\theta$ is the angle from $\mathbf e_x$ to the position vector, counted counter-clockwise.
+
+## Where it is a coordinate system
+
+$\theta$ is only fixed up to multiples of $2\pi$ and is undefined at the centre. Restricting to
+
+$$
+r > 0, \qquad -\pi < \theta < \pi
+$$
+
+gives a coordinate system on the plane with the ray $\{(x, 0) : x \le 0\}$ removed.

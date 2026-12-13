@@ -1,0 +1,32 @@
+---
+title: equation of motion
+tags: [physics]
+draft: true
+---
+
+The equation of motion is what Newton's second law becomes once the force laws are put in: a differential equation whose unknown is the motion itself. Solving it from a starting position and velocity gives the motion.
+
+## Definition
+
+Let the net force on a body of mass $m$ be given by a force law $\mathbf F(\mathbf r, \mathbf v, t)$. The equation of motion is the second-order ordinary differential equation
+
+$$
+m\,\ddot{\mathbf r}(t) = \mathbf F\big(\mathbf r(t), \dot{\mathbf r}(t), t\big)
+$$
+
+$$
+\begin{aligned}
+&\mathbf r : I \to \mathbb R^3 \text{ is a solution} \\
+&\iff \mathbf r \text{ is twice differentiable} \ \land \ \forall t \in I: \ m\,\ddot{\mathbf r}(t) = \mathbf F\big(\mathbf r(t), \dot{\mathbf r}(t), t\big)
+\end{aligned}
+$$
+
+## Example
+
+A body of mass $m$ on a spring of stiffness $k$, moving along a line: $m\ddot x = -kx$. Its solutions are
+
+$$
+x(t) = A\cos(\omega t) + B\sin(\omega t), \qquad \omega = \sqrt{k/m}
+$$
+
+one for each choice of $A, B \in \mathbb R$.

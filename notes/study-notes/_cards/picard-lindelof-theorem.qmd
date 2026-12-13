@@ -1,0 +1,59 @@
+---
+title: Picard–Lindelöf existence and uniqueness theorem
+tags: [mathematics]
+draft: true
+---
+
+If the force law has no infinitely steep spot, then a starting position and velocity determine exactly one motion, at least for a short time. This is what makes classical mechanics deterministic.
+
+## Theorem
+
+Let $F(x, v, t)$ be continuous on a neighbourhood $U$ of $(x_0, v_0, t_0)$ and Lipschitz in the state there:
+
+$$
+\begin{aligned}
+&\exists L \ \ \forall (x_1, v_1, t), (x_2, v_2, t) \in U: \\
+&\big\lvert F(x_1, v_1, t) - F(x_2, v_2, t) \big\rvert \le L\,\big(\lvert x_1 - x_2 \rvert + \lvert v_1 - v_2 \rvert\big)
+\end{aligned}
+$$
+
+Then
+
+$$
+\begin{aligned}
+&\exists h > 0 \ \ \exists!\, x : [t_0 - h, t_0 + h] \to \mathbb R \text{ twice differentiable}: \\
+&m\,\ddot x(t) = F\big(x(t), \dot x(t), t\big), \qquad x(t_0) = x_0, \qquad \dot x(t_0) = v_0
+\end{aligned}
+$$
+
+## Example
+
+Each of these force laws is Lipschitz in the state, so each gives exactly one motion:
+
+- gravity, $F = -mg$: $L = 0$;
+- a spring, $F = -kx$: $L = k$;
+- linear drag, $F = -bv$: $L = b$.
+
+## When Lipschitz fails
+
+A solution can still exist but need not be unique. The first-order equation
+
+$$
+\dot x = 3x^{2/3}, \qquad x(0) = 0
+$$
+
+has the two solutions $x(t) = 0$ and $x(t) = t^3$. The right-hand side has a vertical slope at $x = 0$.
+
+## Proof idea
+
+Write the state as $y = (x, v)$. The equation becomes first order, $\dot y = G(y, t)$ with $G = (v, F/m)$, and $G$ is Lipschitz in $y$. Then
+
+$$
+y \text{ solves it with } y(t_0) = y_0 \iff \forall t: \ y(t) = y_0 + \int_{t_0}^{t} G\big(y(s), s\big)\,ds
+$$
+
+Call the right-hand side $T(y)$. For $h$ small enough, $T$ maps the continuous functions on $[t_0 - h, t_0 + h]$ that stay near $y_0$ into themselves and shrinks the distance between any two of them by a factor less than 1. A map that shrinks distances on a complete space has exactly one fixed point (Banach's fixed-point theorem). That fixed point is the unique solution. The full proof is left for later.
+
+## What it does not give
+
+Only a short time interval around $t_0$. Whether the motion exists for all time is a separate question.

@@ -1,0 +1,30 @@
+---
+title: a bounded derivative gives a Lipschitz function
+tags: [mathematics]
+draft: true
+---
+
+A differentiable function whose slope never exceeds L in size is Lipschitz with bound L. This is the usual way to check that a function is Lipschitz.
+
+## Claim
+
+Let $f$ be differentiable on an open interval $I$. Then
+
+$$
+\big(\forall t \in I: \ \lvert f'(t) \rvert \le L\big) \implies \big(\forall x, y \in I: \ \lvert f(x) - f(y) \rvert \le L\,\lvert x - y \rvert\big)
+$$
+
+## Proof
+
+If $x = y$, both sides are 0. Otherwise name the points so that $x < y$. $f$ is continuous on $[x, y]$ and differentiable on $(x, y)$, so by the mean value theorem:
+
+$$
+\begin{aligned}
+&\exists c \in (x, y): \quad f(y) - f(x) = f'(c)\,(y - x) \\
+\implies\ &\lvert f(y) - f(x) \rvert = \lvert f'(c) \rvert\,\lvert y - x \rvert \le L\,\lvert y - x \rvert
+\end{aligned}
+$$
+
+## The converse fails
+
+$\lvert x \rvert$ is Lipschitz with bound 1 but is not differentiable at 0.

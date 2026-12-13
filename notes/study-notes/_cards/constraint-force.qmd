@@ -1,0 +1,21 @@
+---
+title: constraint force
+tags: [physics]
+draft: true
+---
+
+A constraint force is a force whose only job is to make a body obey a constraint. It has no formula of its own: its size and direction are whatever makes the motion satisfy the rule, so it is found from the motion, not the other way round. The normal force and tension are examples.
+
+## Definition
+
+Let a body of mass $m$ obey a constraint, with $\mathbf F_{\text{applied}}$ the sum of the applied forces on it. In an inertial frame the constraint force $\mathbf C$ is the rest of the net force:
+
+$$
+m\ddot{\mathbf r} = \mathbf F_{\text{applied}} + \mathbf C
+\qquad\iff\qquad
+\mathbf C = m\ddot{\mathbf r} - \mathbf F_{\text{applied}}
+$$
+
+## Example
+
+A book of mass $m$ at rest on a table: $\ddot{\mathbf r} = \mathbf 0$ and gravity is $-mg\,\mathbf e_z$, so $\mathbf C = mg\,\mathbf e_z$. This is the normal force, and its size came from the motion.

@@ -1,0 +1,22 @@
+---
+title: contact force
+tags: [physics]
+draft: true
+---
+
+A contact force is the force a surface exerts on a body that touches it. It splits into two parts: the normal force, across the surface, and friction, along it.
+
+## Definition
+
+Let a body touch a surface at a point where the unit normal $\hat{\mathbf n}$ points out of the surface, toward the body. The contact force $\mathbf F_{\text c}$ that the surface exerts on the body decomposes uniquely as
+
+$$
+\mathbf F_{\text c} = \mathbf N + \mathbf f,
+\qquad
+\mathbf N = (\mathbf F_{\text c} \cdot \hat{\mathbf n})\,\hat{\mathbf n},
+\qquad
+\mathbf f = \mathbf F_{\text c} - \mathbf N
+$$
+
+- $\mathbf N$: the normal force;
+- $\mathbf f$: the friction force, with $\mathbf f \cdot \hat{\mathbf n} = 0$.

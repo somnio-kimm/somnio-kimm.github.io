@@ -1,0 +1,35 @@
+---
+title: mean value theorem
+tags: [mathematics]
+draft: true
+---
+
+Somewhere between two points, a differentiable function has exactly the slope of the straight line joining its two endpoints: at some intermediate point the instantaneous rate of change equals the average rate of change.
+
+## Theorem
+
+Let $a < b$, with $f$ continuous on $[a, b]$ and differentiable on $(a, b)$. Then
+
+$$
+\exists c \in (a, b): \quad f'(c) = \frac{f(b) - f(a)}{b - a}
+$$
+
+## Proof
+
+Subtract the line through the endpoints:
+
+$$
+g(t) = f(t) - f(a) - \frac{f(b) - f(a)}{b - a}\,(t - a)
+$$
+
+$g$ is continuous on $[a, b]$, differentiable on $(a, b)$, and $g(a) = g(b) = 0$. By Rolle's theorem:
+
+$$
+\exists c \in (a, b): \quad 0 = g'(c) = f'(c) - \frac{f(b) - f(a)}{b - a}
+$$
+
+## What it rests on
+
+Rolle's theorem: $g$ continuous on $[a, b]$, differentiable on $(a, b)$, $g(a) = g(b)$ $\implies \exists c \in (a, b): g'(c) = 0$. It rests in turn on the fact that a continuous function on a closed interval attains a maximum and a minimum.
+
+The theorem says that $c$ exists, not where it is.

@@ -1,0 +1,17 @@
+---
+title: free body
+tags: [physics]
+draft: true
+---
+
+A free body is a body that no other body pushes or pulls: no force acts on it at all. In practice it is a body far enough from every other body that their influence can be ignored.
+
+## Definition
+
+$$
+\text{a body is free on } I \iff \forall t \in I: \ \text{no force acts on it at time } t
+$$
+
+## Not the same as zero net force
+
+A body on which forces act but sum to zero, such as a book resting on a table, is not free. It is in equilibrium. In an inertial frame both kinds of body have constant velocity, by Newton's second law. Inertial frames are defined with free bodies because that definition does not need the idea of a net force first.

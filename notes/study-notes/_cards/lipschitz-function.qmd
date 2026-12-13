@@ -1,0 +1,31 @@
+---
+title: Lipschitz function
+tags: [mathematics]
+draft: true
+---
+
+A function is Lipschitz if its output can never change faster than a fixed rate times the change in its input. One number, valid everywhere, bounds how steep the function can be between any two inputs.
+
+It sits between two neighbouring ideas. It is stronger than continuity, which forbids jumps but allows slopes that get infinitely steep. It is weaker than having a bounded derivative: corners are allowed, as long as they are not too steep.
+
+## Definition
+
+For $f : D \to \mathbb R$ with $D \subseteq \mathbb R$:
+
+$$
+f \text{ is Lipschitz} \iff \exists L \ge 0 \ \ \forall x, y \in D: \quad \lvert f(x) - f(y) \rvert \le L\,\lvert x - y \rvert
+$$
+
+Any such $L$ is a Lipschitz bound. The smallest one is the Lipschitz constant:
+
+$$
+\operatorname{Lip}(f) = \sup_{x \ne y} \frac{\lvert f(x) - f(y) \rvert}{\lvert x - y \rvert}
+$$
+
+For functions of several variables, replace the absolute values by norms.
+
+## Example
+
+- $\lvert x \rvert$ on $\mathbb R$: Lipschitz with constant 1, although it has a corner at 0.
+- $\sqrt{x}$ on $[0, 1]$: continuous but not Lipschitz, because $\dfrac{\sqrt{x} - \sqrt{0}}{x - 0} = \dfrac{1}{\sqrt{x}}$ is unbounded as $x \to 0$.
+- $x^2$: Lipschitz on $[-1, 1]$ with constant 2, but not on all of $\mathbb R$.

@@ -1,0 +1,24 @@
+---
+title: holonomic constraint
+tags: [physics]
+draft: true
+---
+
+A holonomic constraint is a constraint that can be written as one equation on the position, and possibly the time, with no velocities in it. It confines the body to a surface or a curve.
+
+## Definition
+
+A constraint is holonomic if
+
+$$
+\exists f: \quad \{\text{allowed positions at time } t\} = \{\mathbf r : f(\mathbf r, t) = 0\}
+$$
+
+with $\nabla f \ne \mathbf 0$ wherever $f = 0$, so that the solutions form a surface.
+
+It is time-independent if $f$ does not depend on $t$: the surface $f(\mathbf r) = 0$ stays fixed.
+
+## Example
+
+- Holonomic: a bead on a fixed hoop of radius $R$, $f(\mathbf r) = \lVert \mathbf r \rVert^2 - R^2$.
+- Not holonomic: $z \ge 0$, an inequality.

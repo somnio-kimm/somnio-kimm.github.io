@@ -1,0 +1,27 @@
+---
+title: Galilean relativity
+tags: [physics]
+draft: true
+---
+
+Galilean relativity is the principle that the laws of mechanics are the same in every inertial frame. No mechanical experiment done inside a frame can tell whether that frame is at rest or moving at constant velocity.
+
+## Statement
+
+Let $S$ be an inertial frame and let $S'$ move relative to $S$ at constant velocity $\mathbf V$ without rotating. Then:
+
+- $S'$ is inertial;
+- Newton's laws hold in $S'$ in the same form as in $S$, with the same masses and the same forces.
+
+## Why the second law keeps its form
+
+$$
+\begin{aligned}
+\mathbf a' &= \mathbf a && \text{(Galilean transformation)} \\
+m' &= m && \text{(mass does not depend on the frame)} \\
+\mathbf F'_{\text{net}} &= \mathbf F_{\text{net}} && \text{(see below)} \\
+m\mathbf a = \mathbf F_{\text{net}} &\implies m'\mathbf a' = \mathbf F'_{\text{net}}
+\end{aligned}
+$$
+
+Forces in Newtonian mechanics depend only on the relative positions and relative velocities of bodies, and a Galilean transformation leaves both unchanged.

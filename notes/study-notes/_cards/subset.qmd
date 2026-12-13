@@ -1,0 +1,21 @@
+---
+title: subset
+tags: [mathematics]
+draft: true
+---
+
+A set is a subset of another if every one of its elements is also an element of the other.
+
+## Definition
+
+$$
+A \subseteq B \iff \forall x \, (x \in A \implies x \in B)
+$$
+
+Some texts write $A \subset B$ for the same thing. $A$ is a proper subset of $B$ if $A \subseteq B$ and $A \ne B$.
+
+## Example
+
+- $\{1, 2\} \subseteq \{1, 2, 3\}$.
+- $\forall A: \ A \subseteq A$.
+- $\forall A: \ \varnothing \subseteq A$, because $x \in \varnothing$ is never true, so the implication holds for every $x$.

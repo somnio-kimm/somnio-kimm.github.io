@@ -1,0 +1,25 @@
+---
+title: Galilean transformation
+tags: [physics]
+draft: true
+---
+
+The Galilean transformation is the change of coordinates between two inertial frames, one moving at constant velocity relative to the other without rotating. Positions shift by how far the frames have moved apart, and time is the same in both.
+
+## Definition
+
+Let the origin of $S'$ be at $\mathbf R(t) = \mathbf R_0 + \mathbf V t$ in $S$, with $\mathbf V$ constant and the axes of $S'$ parallel to those of $S$. An event at $(\mathbf r, t)$ in $S$ is at $(\mathbf r', t')$ in $S'$ with
+
+$$
+\mathbf r' = \mathbf r - \mathbf R_0 - \mathbf V t, \qquad t' = t
+$$
+
+## Consequences
+
+Differentiating with respect to time:
+
+$$
+\mathbf v' = \mathbf v - \mathbf V, \qquad \mathbf a' = \mathbf a
+$$
+
+Velocities differ by the constant $\mathbf V$. Accelerations agree.

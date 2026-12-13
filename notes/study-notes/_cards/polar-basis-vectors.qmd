@@ -1,0 +1,35 @@
+---
+title: polar basis vectors
+tags: [mathematics]
+draft: true
+---
+
+The polar basis vectors are two perpendicular unit vectors attached to a point of the plane: one points from the centre out toward the point, the other points the way the angle increases. Unlike the Cartesian basis vectors, they turn as the point moves around the centre.
+
+## Definition
+
+For a point not at the centre, with polar coordinates $r > 0$ and $\theta$:
+
+$$
+\mathbf e_r = \cos\theta\,\mathbf e_x + \sin\theta\,\mathbf e_y,
+\qquad
+\mathbf e_\theta = -\sin\theta\,\mathbf e_x + \cos\theta\,\mathbf e_y
+$$
+
+The position vector is $\mathbf r = r\,\mathbf e_r$.
+
+## Claim
+
+$\forall \theta$: $\mathbf e_r, \mathbf e_\theta$ is an orthonormal basis.
+
+## Proof
+
+Using $\mathbf e_x \cdot \mathbf e_x = \mathbf e_y \cdot \mathbf e_y = 1$ and $\mathbf e_x \cdot \mathbf e_y = 0$:
+
+$$
+\begin{aligned}
+\mathbf e_r \cdot \mathbf e_r &= \cos^2\theta + \sin^2\theta = 1 \\
+\mathbf e_\theta \cdot \mathbf e_\theta &= \sin^2\theta + \cos^2\theta = 1 \\
+\mathbf e_r \cdot \mathbf e_\theta &= -\cos\theta\sin\theta + \sin\theta\cos\theta = 0
+\end{aligned}
+$$

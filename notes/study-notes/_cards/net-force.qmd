@@ -1,0 +1,21 @@
+---
+title: net force
+tags: [physics]
+draft: true
+---
+
+The net force on a body is the single force obtained by adding, as vectors, every force that other bodies exert on it. It is what Newton's second law relates to the acceleration.
+
+## Definition
+
+If forces $\mathbf F_1, \dots, \mathbf F_n$ act on a body at one instant:
+
+$$
+\mathbf F_{\text{net}} = \sum_{i=1}^{n} \mathbf F_i
+$$
+
+Only forces acting on that body are included, not forces the body exerts on others.
+
+## What is assumed
+
+That forces combine by vector addition is an experimental fact, the superposition of forces. It is not derived from the other laws.

@@ -1,0 +1,25 @@
+---
+title: mechanical state
+tags: [physics]
+draft: true
+---
+
+The mechanical state of a body at an instant is its position together with its velocity at that instant. It is exactly the information the equation of motion needs to fix what happens next.
+
+## Definition
+
+For a body with motion $\mathbf r$, the state at time $t$ is the pair
+
+$$
+\big(\mathbf r(t), \dot{\mathbf r}(t)\big)
+$$
+
+An initial condition is a state prescribed at one time $t_0$:
+
+$$
+\mathbf r(t_0) = \mathbf r_0, \qquad \dot{\mathbf r}(t_0) = \mathbf v_0
+$$
+
+## Why position alone is not enough
+
+The equation of motion is second order: it gives $\ddot{\mathbf r}$. Two motions can pass through the same point at the same time with different velocities, such as a ball thrown upward and a ball dropped from the same height, so the position alone does not determine the future.

@@ -1,0 +1,17 @@
+---
+title: Newton's third law
+tags: [physics]
+draft: true
+---
+
+If body A exerts a force on body B, then B exerts a force on A that is equal in size and opposite in direction, at the same instant. The two forces are of the same kind, such as both gravity or both contact, and they act on different bodies, so they never cancel in the accounting for one body.
+
+## Statement
+
+$$
+\forall \text{ bodies } A, B, \ \forall t: \quad \mathbf F_{B \text{ on } A}(t) = -\,\mathbf F_{A \text{ on } B}(t)
+$$
+
+## Example
+
+A book rests on a table. The table pushes up on the book with the normal force, and the book pushes down on the table with a force of the same size. The book's weight is not the partner of the normal force: its partner is the book's gravitational pull on the Earth.

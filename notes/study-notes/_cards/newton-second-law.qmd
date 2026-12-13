@@ -1,0 +1,20 @@
+---
+title: Newton's second law
+tags: [physics]
+draft: true
+---
+
+In an inertial frame, the net force on a body equals its mass times its acceleration. Forces set the acceleration, not the velocity and not the position.
+
+## Statement
+
+For a body of constant mass $m$ with position $\mathbf r(t)$ in an inertial frame:
+
+$$
+\forall t: \quad m\,\ddot{\mathbf r}(t) = \mathbf F_{\text{net}}(t)
+$$
+
+## What it assumes
+
+- The frame is inertial. In a non-inertial frame the equation fails as written.
+- The mass is constant in time.

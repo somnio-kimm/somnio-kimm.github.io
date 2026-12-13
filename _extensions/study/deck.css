@@ -233,6 +233,8 @@
 html:has(.deck-study[open]) { overflow: hidden; }
 /* The box fills the dialog, so a click on the dialog element itself is a click beside the popup. */
 .deck-study-box { --deck-pad: 1.5rem; position: relative; display: grid; gap: 1.25rem; padding: var(--deck-pad); }
+/* A formula wider than the popup scrolls inside itself; it must not widen the card. */
+.deck-study-box > * { min-width: 0; }
 .deck-study-head, .deck-study-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .deck-study-head { flex-wrap: nowrap; gap: 0.9rem; }
 /* Reading one card: the head holds only the ×, so it does not get a line of

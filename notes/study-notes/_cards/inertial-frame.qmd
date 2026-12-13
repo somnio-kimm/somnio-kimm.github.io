@@ -1,0 +1,17 @@
+---
+title: inertial frame
+tags: [physics]
+draft: true
+---
+
+An inertial frame is a frame of reference in which every body that nothing pushes or pulls moves in a straight line at constant speed. Staying at rest is included: it is constant speed 0.
+
+## Definition
+
+$$
+S \text{ is inertial} \iff \forall \text{ free body}, \ \forall t: \quad \mathbf a(t) = \mathbf 0 \ \text{ in } S
+$$
+
+## Example
+
+A frame fixed to the ground is close to inertial for everyday experiments. A frame fixed to a braking train is not: a puck on a frictionless table in the train starts to slide forward although no horizontal force acts on it.

@@ -1,0 +1,32 @@
+---
+title: acceleration in polar coordinates
+tags: [mathematics, physics]
+draft: true
+---
+
+In polar coordinates the acceleration has a radial part and a sideways part, and each contains a term that exists only because the basis vectors turn.
+
+## Claim
+
+Let a body move in the plane with $r(t) > 0$ and $\theta(t)$ twice differentiable. Then
+
+$$
+\mathbf a = \big(\ddot r - r\dot\theta^2\big)\,\mathbf e_r + \big(r\ddot\theta + 2\dot r\dot\theta\big)\,\mathbf e_\theta
+$$
+
+## Proof
+
+Differentiate $\mathbf v = \dot r\,\mathbf e_r + r\dot\theta\,\mathbf e_\theta$:
+
+$$
+\begin{aligned}
+\mathbf a &= \ddot r\,\mathbf e_r + \dot r\,\dot{\mathbf e}_r + \frac{d}{dt}\big(r\dot\theta\big)\,\mathbf e_\theta + r\dot\theta\,\dot{\mathbf e}_\theta && \text{(product rule on each term)} \\
+&= \ddot r\,\mathbf e_r + \dot r\dot\theta\,\mathbf e_\theta + \big(\dot r\dot\theta + r\ddot\theta\big)\,\mathbf e_\theta - r\dot\theta^2\,\mathbf e_r && (\dot{\mathbf e}_r = \dot\theta\,\mathbf e_\theta,\ \dot{\mathbf e}_\theta = -\dot\theta\,\mathbf e_r) \\
+&= \big(\ddot r - r\dot\theta^2\big)\,\mathbf e_r + \big(r\ddot\theta + 2\dot r\dot\theta\big)\,\mathbf e_\theta && \text{(collect terms)}
+\end{aligned}
+$$
+
+## Reading it
+
+- $-r\dot\theta^2$ points toward the centre: the centripetal term.
+- The two $\dot r\dot\theta$ terms come from different places: one from $\mathbf e_r$ turning, one from the sideways speed $r\dot\theta$ growing as $r$ grows.

@@ -1,0 +1,20 @@
+---
+title: velocity
+tags: [physics]
+draft: true
+---
+
+Velocity is the rate at which a body's position changes, together with the direction of the change. Its size is the speed.
+
+## Definition
+
+For a motion $\mathbf r : I \to \mathbb R^3$ differentiable at $t$:
+
+$$
+\mathbf v(t) = \dot{\mathbf r}(t) = \lim_{h \to 0} \frac{\mathbf r(t+h) - \mathbf r(t)}{h}
+$$
+
+- speed: $\lVert \mathbf v(t) \rVert$;
+- along a line: $v(t) = \dot x(t)$, and its sign gives the direction.
+
+Velocity depends on the frame: the same body has different velocities in frames that move relative to each other.

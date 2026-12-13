@@ -1,0 +1,26 @@
+---
+title: ideal constraint
+tags: [physics]
+draft: true
+---
+
+An ideal constraint is one whose constraint force pushes only across the directions the constraint allows, never along them. It has no friction.
+
+## Definition
+
+Let $f(\mathbf r, t) = 0$ be a holonomic constraint with constraint force $\mathbf C$. At a fixed time $t$ and an allowed position $\mathbf r$:
+
+$$
+\mathbf w \text{ is an allowed direction} \iff \nabla f(\mathbf r, t) \cdot \mathbf w = 0
+$$
+
+$$
+\text{the constraint is ideal} \iff \forall \text{ allowed } \mathbf w: \quad \mathbf C \cdot \mathbf w = 0
+$$
+
+Equivalently, $\exists \lambda \in \mathbb R: \ \mathbf C = \lambda\,\nabla f$. The force is along the normal of the surface.
+
+## Example
+
+- Ideal: a bead on a frictionless wire, a block on a frictionless table.
+- Not ideal: a rough table, where friction acts along the surface.

@@ -4,7 +4,7 @@ tags: [physics]
 draft: true
 ---
 
-Classical mechanics tries to answer one question: given where objects are now, and what pushes on them, where will they be in the future? 
+Classical mechanics is the theory of how bodies move under forces, valid when speeds are far below the speed of light and sizes are far above the atomic scale. It answers one question: given where the bodies are now, how fast they move, and what pushes on them, where will they be in the future?
 
 | Area | What it answers |
 |------|-----------------|

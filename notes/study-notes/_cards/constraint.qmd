@@ -1,0 +1,16 @@
+---
+title: constraint
+tags: [physics]
+draft: true
+---
+
+A constraint is a rule that limits where a body may be or how it may move, whatever forces act on it. Examples: stay on the table, stay one string-length from the nail, stay on the track.
+
+## Definition
+
+A constraint on a body is a condition that every possible motion $\mathbf r$ of the body satisfies at every time $t$. A motion that satisfies it is an allowed motion.
+
+## Example
+
+- A bead on a fixed hoop of radius $R$: $\lVert \mathbf r \rVert = R$.
+- A block that cannot sink into a table at height 0: $z \ge 0$.

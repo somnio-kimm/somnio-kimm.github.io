@@ -1,0 +1,17 @@
+---
+title: uniform circular motion
+tags: [physics]
+draft: true
+---
+
+Uniform circular motion is motion around a circle at constant speed. The speed does not change, but the direction of the velocity does, so the body accelerates.
+
+## Definition
+
+A motion in the plane is uniform circular motion with radius $R > 0$ and angular velocity $\omega \ne 0$ if, in polar coordinates about the centre of the circle,
+
+$$
+\forall t: \quad r(t) = R, \qquad \dot\theta(t) = \omega
+$$
+
+Its velocity is $\mathbf v = R\omega\,\mathbf e_\theta$, so its speed is the constant $v = R\lvert\omega\rvert$.

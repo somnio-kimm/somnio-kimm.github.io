@@ -1,0 +1,23 @@
+---
+title: continuously differentiable function
+tags: [mathematics]
+draft: true
+---
+
+A function is continuously differentiable if its derivative exists everywhere and has no jumps. Asking the same of more and more derivatives gives a ladder of classes, each smoother than the last.
+
+## Definition
+
+Let $f$ be a real function on an open interval $I$ and $k \ge 1$ a whole number.
+
+$$
+f \in C^k(I) \iff \forall j \in \{1, \dots, k\}: \ f^{(j)} \text{ exists and is continuous on } I
+$$
+
+- $C^1$: continuously differentiable.
+- $C^0$: continuous.
+- $C^0 \supset C^1 \supset C^2 \supset \cdots$
+
+## Example
+
+$f(t) = t\lvert t\rvert$ is $C^1$ but not $C^2$: $f'(t) = 2\lvert t\rvert$ is continuous but has a corner at 0.

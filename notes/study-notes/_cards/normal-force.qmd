@@ -1,0 +1,24 @@
+---
+title: normal force
+tags: [physics]
+draft: true
+---
+
+The normal force is the push a surface gives a body that touches it, perpendicular ("normal") to the surface and pointing away from it. It is the part of the contact force that stops the body from going into the surface.
+
+It is a constraint force: it has no formula of its own, and its size is whatever is needed to keep the body out of the surface. It can be zero, or as large as the surface can hold. It can never pull.
+
+## Definition
+
+Let a body touch a surface at a point where the surface's unit normal $\hat{\mathbf n}$ points out of the surface. The normal force is the component of the contact force along $\hat{\mathbf n}$:
+
+$$
+\mathbf N = N\,\hat{\mathbf n}, \qquad N \ge 0
+$$
+
+If staying on the surface would need $N < 0$, the body leaves the surface instead.
+
+## Example
+
+- A block of mass $m$ at rest on a horizontal table: $N = mg$.
+- The same block on a frictionless slope at angle $\alpha$ to the horizontal: $N = mg\cos\alpha$, because the block has no acceleration across the slope.

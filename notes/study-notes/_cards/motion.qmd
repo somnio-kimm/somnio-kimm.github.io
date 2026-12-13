@@ -1,0 +1,20 @@
+---
+title: motion
+tags: [physics]
+draft: true
+---
+
+A motion is the complete record of where a body is at every instant over some stretch of time.
+
+## Definition
+
+A motion of a body along a line is a function
+
+$$
+x : I \to \mathbb R, \qquad t \mapsto x(t)
+$$
+
+- $I$ is an interval of time;
+- $x(t)$ is the position of the body at time $t$.
+
+In space, a motion is a function $\mathbf r : I \to \mathbb R^3$, with $\mathbf r(t)$ the position vector at time $t$. A motion is assumed twice differentiable, so that velocity and acceleration exist.

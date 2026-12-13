@@ -1,0 +1,25 @@
+---
+title: absolute time
+tags: [physics]
+draft: true
+---
+
+Absolute time is the assumption of Newtonian mechanics that all frames of reference share one clock: the time between two events is the same in every frame, however the frames move.
+
+It is an assumption, not a theorem. It agrees with experiment at speeds far below the speed of light and fails near it.
+
+## Statement
+
+$$
+\forall \text{ frames } S, S', \ \forall \text{ events } E: \quad t'(E) = t(E)
+$$
+
+once the two clocks are set to agree at one instant.
+
+## Consequence
+
+$$
+t(E_1) = t(E_2) \implies t'(E_1) = t'(E_2)
+$$
+
+Two events that are simultaneous in one frame are simultaneous in every frame.

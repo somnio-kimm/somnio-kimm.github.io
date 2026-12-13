@@ -1,0 +1,16 @@
+---
+title: frame of reference
+tags: [physics]
+draft: true
+---
+
+A frame of reference is a choice of what counts as being at rest and of how time is read. Position, velocity and acceleration only have values relative to a frame.
+
+## Definition
+
+A frame of reference consists of:
+
+- a rigid reference body, whose points are counted as being at rest;
+- a clock that assigns a time $t$ to every instant.
+
+A point of space in the frame is a point fixed relative to the reference body. One frame admits many coordinate systems.

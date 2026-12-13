@@ -1,0 +1,23 @@
+---
+title: mass
+tags: [physics]
+draft: true
+---
+
+Mass is a body's resistance to having its velocity changed: the larger the mass, the smaller the acceleration a given force produces. It is a positive number that belongs to the body and does not depend on where the body is or how it moves.
+
+## Definition
+
+Let two bodies interact only with each other, seen from an inertial frame. Their accelerations are opposite in direction, and the ratio of their sizes is the same whatever the interaction. The mass ratio is
+
+$$
+\frac{m_1}{m_2} = \frac{\lVert \mathbf a_2 \rVert}{\lVert \mathbf a_1 \rVert}
+$$
+
+Giving one standard body the mass 1 kilogram then fixes the mass of every other body.
+
+## Properties
+
+- $m > 0$, a scalar, measured in kilograms.
+- Additive: two bodies joined together have mass $m_1 + m_2$.
+- This is inertial mass. That it equals the mass that sets a body's weight is a separate experimental fact.

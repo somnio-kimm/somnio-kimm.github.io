@@ -1,0 +1,19 @@
+---
+title: non-inertial frame
+tags: [physics]
+draft: true
+---
+
+A non-inertial frame is a frame of reference in which some body that nothing pushes or pulls still accelerates. The frame itself is accelerating or rotating relative to an inertial frame, and Newton's second law does not hold in it as written.
+
+## Definition
+
+$$
+S' \text{ is non-inertial} \iff \exists \text{ free body}, \ \exists t: \quad \mathbf a'(t) \ne \mathbf 0 \ \text{ in } S'
+$$
+
+## Example
+
+A frame fixed to a car that is speeding up. A frame fixed to a turning roundabout.
+
+If the origin of $S'$ has acceleration $\mathbf A$ relative to an inertial frame and $S'$ does not rotate, then $\forall$ free body: $\mathbf a' = -\mathbf A$.

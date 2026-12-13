@@ -1,0 +1,38 @@
+---
+title: uniformly moving frames are inertial
+tags: [physics]
+draft: true
+---
+
+A frame that moves without rotating relative to an inertial frame is itself inertial exactly when it moves at constant velocity. Any acceleration of the frame shows up as an acceleration of every free body seen from it.
+
+## Claim
+
+Let $S$ be inertial, and let $S'$ move relative to $S$ without rotating, its origin having acceleration $\mathbf A(t)$ in $S$. Assume $\exists$ a free body. Then
+
+$$
+S' \text{ is inertial} \iff \forall t: \ \mathbf A(t) = \mathbf 0
+$$
+
+## Proof
+
+Take any free body. $S$ is inertial, so $\mathbf a = \mathbf 0$ in $S$. By velocity addition, in $S'$:
+
+$$
+\mathbf a' = \mathbf a - \mathbf A = -\mathbf A
+$$
+
+$$
+\begin{aligned}
+(\Leftarrow)\quad & \forall t: \mathbf A(t) = \mathbf 0 \\
+& \implies \forall \text{ free body}, \forall t: \ \mathbf a'(t) = \mathbf 0 \implies S' \text{ is inertial} \\
+(\Rightarrow)\quad & \exists t_0: \mathbf A(t_0) \ne \mathbf 0 \\
+& \implies \exists \text{ free body}: \ \mathbf a'(t_0) = -\mathbf A(t_0) \ne \mathbf 0 \implies S' \text{ is not inertial}
+\end{aligned}
+$$
+
+The direction $(\Rightarrow)$ is proved by its contrapositive.
+
+## What it does not cover
+
+Rotating frames. A frame that rotates relative to an inertial frame is not inertial either, but showing it needs the kinematics of rotating axes.

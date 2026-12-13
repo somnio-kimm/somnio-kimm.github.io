@@ -1,0 +1,31 @@
+---
+title: velocity in polar coordinates
+tags: [mathematics, physics]
+draft: true
+---
+
+In polar coordinates the velocity has two parts: a radial part, from the distance to the centre changing, and a sideways part, from the body moving around the centre.
+
+## Claim
+
+Let a body move in the plane with $r(t) > 0$ and $\theta(t)$ differentiable. Then
+
+$$
+\mathbf v = \dot r\,\mathbf e_r + r\dot\theta\,\mathbf e_\theta
+$$
+
+## Proof
+
+$$
+\begin{aligned}
+\mathbf v &= \frac{d}{dt}\big(r\,\mathbf e_r\big) && (\mathbf r = r\,\mathbf e_r) \\
+&= \dot r\,\mathbf e_r + r\,\dot{\mathbf e}_r && \text{(product rule)} \\
+&= \dot r\,\mathbf e_r + r\dot\theta\,\mathbf e_\theta && (\dot{\mathbf e}_r = \dot\theta\,\mathbf e_\theta)
+\end{aligned}
+$$
+
+## Reading it
+
+- $\dot r$: the radial speed.
+- $r\dot\theta$: the sideways (transverse) speed.
+- The basis is orthonormal, so the speed is $\lVert \mathbf v \rVert = \sqrt{\dot r^2 + r^2\dot\theta^2}$.

@@ -4,13 +4,20 @@ tags: [mathematics]
 draft: true
 ---
 
-A set is a collection of distinct objects.
+A set is a collection of distinct objects, called its elements or members. A set is determined by its members alone: order and repetition do not matter.
 
-## Statement
+## Definition
+
+For a set $A$ and an object $x$, exactly one holds:
 
 $$
-\begin{aligned}
-A \subset B &\iff \forall x \, (x \in A \implies x \in B) \\
-A = B &\iff A \subset B \land B \subset A
-\end{aligned}
+x \in A \qquad\text{or}\qquad x \notin A
+$$
+
+A set is given by listing its elements, $\{1, 2, 3\}$, or by a condition, $\{x \in \mathbb R : x > 0\}$. The set with no elements is the empty set $\varnothing$.
+
+## Example
+
+$$
+\{1, 2, 3\} = \{3, 2, 1\} = \{1, 1, 2, 3\}
 $$

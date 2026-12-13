@@ -1,0 +1,35 @@
+---
+title: components of a vector
+tags: [mathematics]
+draft: true
+---
+
+The components of a vector are the numbers that say how much of each basis vector it contains. In an orthonormal basis each component is found by a dot product with the matching basis vector.
+
+## Definition
+
+Let $\mathbf e_x, \mathbf e_y$ be an orthonormal basis of the plane. The components of $\mathbf a$ are the numbers $a_x, a_y$ with
+
+$$
+\mathbf a = a_x\,\mathbf e_x + a_y\,\mathbf e_y
+$$
+
+## Claim
+
+$$
+a_x = \mathbf a \cdot \mathbf e_x, \qquad a_y = \mathbf a \cdot \mathbf e_y
+$$
+
+In particular the components are unique.
+
+## Proof
+
+$$
+\begin{aligned}
+\mathbf a \cdot \mathbf e_x &= (a_x\,\mathbf e_x + a_y\,\mathbf e_y) \cdot \mathbf e_x \\
+&= a_x\,(\mathbf e_x \cdot \mathbf e_x) + a_y\,(\mathbf e_y \cdot \mathbf e_x) \\
+&= a_x && (\mathbf e_x \cdot \mathbf e_x = 1,\ \mathbf e_y \cdot \mathbf e_x = 0)
+\end{aligned}
+$$
+
+The same step with $\mathbf e_y$ gives $a_y = \mathbf a \cdot \mathbf e_y$. Any pair of components equals these dot products, so there is only one pair.

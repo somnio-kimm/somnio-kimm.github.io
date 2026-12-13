@@ -1,0 +1,23 @@
+---
+title: position vector
+tags: [mathematics, physics]
+draft: true
+---
+
+The position vector of a point is the arrow from the origin of a frame of reference to that point. It records where the point is as one vector.
+
+## Definition
+
+Fix a frame of reference and a point $O$ at rest in it, the origin. The position vector of a point $P$ is
+
+$$
+\mathbf r = \overrightarrow{OP}
+$$
+
+In an orthonormal basis $\mathbf e_x, \mathbf e_y, \mathbf e_z$ fixed in the frame,
+
+$$
+\mathbf r = x\,\mathbf e_x + y\,\mathbf e_y + z\,\mathbf e_z
+$$
+
+and $(x, y, z)$ are the Cartesian coordinates of $P$.

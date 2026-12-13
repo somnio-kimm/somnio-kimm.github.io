@@ -1,0 +1,34 @@
+---
+title: ideal constraint forces do no work
+tags: [physics]
+draft: true
+---
+
+The force of an ideal constraint that does not change with time never does work on the body. It only turns the velocity; it does not add or remove energy.
+
+## Claim
+
+Let $f(\mathbf r) = 0$ be a time-independent holonomic constraint that is ideal, with constraint force $\mathbf C$. Then
+
+$$
+\forall t: \quad \mathbf C \cdot \mathbf v = 0
+$$
+
+so the power delivered by $\mathbf C$ is zero, and so is its work over any time interval.
+
+## Proof
+
+$$
+\begin{aligned}
+&\forall t: \ f(\mathbf r(t)) = 0 && \text{(the motion obeys the constraint)} \\
+\implies\ &\forall t: \ \nabla f(\mathbf r(t)) \cdot \dot{\mathbf r}(t) = 0 && \text{(chain rule)} \\
+\implies\ &\mathbf v \text{ is an allowed direction} && \text{(definition of allowed direction)} \\
+\implies\ &\mathbf C \cdot \mathbf v = 0 && \text{(the constraint is ideal)}
+\end{aligned}
+$$
+
+The work over $[t_1, t_2]$ is $\displaystyle\int_{t_1}^{t_2} \mathbf C \cdot \mathbf v \, dt = 0$.
+
+## Where time-independence is used
+
+If $f$ depends on $t$, differentiating gives $\nabla f \cdot \dot{\mathbf r} = -\partial f / \partial t$, which need not be 0. The velocity is then not an allowed direction, and a moving constraint, such as the floor of a rising lift, can do work.

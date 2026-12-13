@@ -1,0 +1,19 @@
+---
+title: friction
+tags: [physics]
+draft: true
+---
+
+Friction is the part of a contact force that acts along the surface, opposing sliding or the tendency to slide. The other part, across the surface, is the normal force.
+
+## Definition
+
+With $\mathbf F_{\text c}$ the contact force on a body and $\hat{\mathbf n}$ the unit normal of the surface at the point of contact, the friction force is the tangential component:
+
+$$
+\mathbf f = \mathbf F_{\text c} - (\mathbf F_{\text c} \cdot \hat{\mathbf n})\,\hat{\mathbf n},
+\qquad
+\mathbf f \cdot \hat{\mathbf n} = 0
+$$
+
+A surface is frictionless if $\mathbf f = \mathbf 0$.

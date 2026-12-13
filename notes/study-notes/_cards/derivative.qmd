@@ -1,0 +1,28 @@
+---
+title: derivative
+tags: [mathematics]
+draft: true
+---
+
+The derivative of a function at an input is its instantaneous rate of change there: the slope of the graph at that point.
+
+## Definition
+
+Let $f$ be a real function on an open interval $I \ni t$.
+
+$$
+f \text{ is differentiable at } t \iff \exists\, f'(t) = \lim_{h \to 0} \frac{f(t + h) - f(t)}{h} \in \mathbb R
+$$
+
+$f'(t)$ is the derivative of $f$ at $t$. For a function of time it is also written $\dot f(t)$.
+
+## Why each condition is there
+
+- Open interval: $t + h$ is a valid input for every small $h$ of either sign.
+- A limit, rather than setting $h = 0$: at $h = 0$ the quotient is $0/0$, which is undefined.
+
+## Example
+
+$$
+f(t) = t^2: \qquad \frac{(t+h)^2 - t^2}{h} = 2t + h \ \xrightarrow{\,h \to 0\,}\ 2t, \qquad f'(t) = 2t
+$$

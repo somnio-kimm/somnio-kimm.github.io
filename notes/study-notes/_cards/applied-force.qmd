@@ -1,0 +1,25 @@
+---
+title: applied force
+tags: [physics]
+draft: true
+---
+
+An applied force, also called a given force, is a force with a law of its own: a formula that gives the force from the body's position, velocity and the time, before the motion is known. Gravity and the pull of a spring are examples. It is the opposite of a constraint force.
+
+## Definition
+
+A force on a body is applied if
+
+$$
+\exists \text{ known } \mathbf F: \quad \forall \text{ motion } \mathbf r, \ \forall t: \quad \mathbf F_{\text{applied}}(t) = \mathbf F\big(\mathbf r(t), \dot{\mathbf r}(t), t\big)
+$$
+
+$\mathbf F$ is the force law.
+
+## Example
+
+Along a vertical line, $y$ measured upward:
+
+- gravity near the ground: $F = -mg$;
+- a spring of stiffness $k$ with rest position $y = 0$: $F = -ky$;
+- linear drag with coefficient $b$: $F = -b\dot y$.

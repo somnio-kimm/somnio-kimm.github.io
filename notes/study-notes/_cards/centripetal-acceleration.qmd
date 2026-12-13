@@ -1,0 +1,31 @@
+---
+title: centripetal acceleration
+tags: [physics]
+draft: true
+---
+
+A body in uniform circular motion accelerates toward the centre of the circle, although its speed is constant. This inward acceleration is called centripetal.
+
+## Claim
+
+In uniform circular motion with radius $R$ and angular velocity $\omega$:
+
+$$
+\mathbf a = -R\omega^2\,\mathbf e_r, \qquad \lVert \mathbf a \rVert = R\omega^2 = \frac{v^2}{R} \quad (v = R\lvert\omega\rvert)
+$$
+
+## Proof
+
+$r = R$ and $\dot\theta = \omega$ are constant, so $\dot r = \ddot r = \ddot\theta = 0$. Substituting into the acceleration in polar coordinates:
+
+$$
+\mathbf a = \big(\ddot r - r\dot\theta^2\big)\,\mathbf e_r + \big(r\ddot\theta + 2\dot r\dot\theta\big)\,\mathbf e_\theta = -R\omega^2\,\mathbf e_r
+$$
+
+$$
+\lVert \mathbf a \rVert = R\omega^2 = \frac{(R\lvert\omega\rvert)^2}{R} = \frac{v^2}{R}
+$$
+
+## Consequence
+
+By Newton's second law, a net force of size $m v^2 / R$ toward the centre is needed to keep a body of mass $m$ on the circle.

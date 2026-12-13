@@ -1,0 +1,30 @@
+---
+title: Lipschitz functions are continuous
+tags: [mathematics]
+draft: true
+---
+
+Every Lipschitz function is continuous: a bound on how fast the output can change rules out jumps. The same closeness of inputs works at every point, so the function is uniformly continuous.
+
+## Claim
+
+Let $f : D \to \mathbb R$ be Lipschitz with bound $L$. Then
+
+$$
+\forall \varepsilon > 0 \ \ \exists \delta > 0 \ \ \forall x, y \in D: \quad \lvert x - y \rvert < \delta \implies \lvert f(x) - f(y) \rvert < \varepsilon
+$$
+
+## Proof
+
+- $L = 0$: $\forall x, y: f(x) = f(y)$, so any $\delta$ works.
+- $L > 0$: take $\delta = \varepsilon / L$. Then
+
+$$
+\lvert x - y \rvert < \delta \implies \lvert f(x) - f(y) \rvert \le L\,\lvert x - y \rvert < L\,\delta = \varepsilon
+$$
+
+$\delta$ does not depend on $x$ or $y$.
+
+## The converse fails
+
+$\sqrt{x}$ on $[0, 1]$ is continuous but not Lipschitz.

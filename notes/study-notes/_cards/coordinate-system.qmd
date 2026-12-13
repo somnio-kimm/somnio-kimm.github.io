@@ -1,0 +1,27 @@
+---
+title: coordinate system
+tags: [mathematics, physics]
+draft: true
+---
+
+A coordinate system is a rule, fixed inside a frame of reference, that names every point of a region by a list of numbers. Different points get different lists.
+
+## Definition
+
+Let $U$ be a region of space. A coordinate system on $U$ is a function
+
+$$
+\phi : U \to V \subseteq \mathbb R^n, \qquad P \mapsto (q_1, \dots, q_n)
+$$
+
+with:
+
+- $\phi$ injective: $\forall P, Q \in U: \ \phi(P) = \phi(Q) \implies P = Q$;
+- $V$ open and $\phi(U) = V$, so $\phi^{-1} : V \to U$ exists;
+- $\phi$ and $\phi^{-1}$ smooth in Cartesian coordinates.
+
+$q_1, \dots, q_n$ are the coordinates of $P$.
+
+## Example
+
+Cartesian coordinates $(x, y)$ on the whole plane. Polar coordinates $(r, \theta)$ on the plane with one ray from the centre removed.

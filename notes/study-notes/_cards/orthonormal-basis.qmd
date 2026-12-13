@@ -1,0 +1,25 @@
+---
+title: orthonormal basis
+tags: [mathematics]
+draft: true
+---
+
+An orthonormal basis is a set of mutually perpendicular vectors, each of length 1, in terms of which every vector can be written. In the plane it is a pair, and in space a triple.
+
+## Definition
+
+Vectors $\mathbf e_1, \dots, \mathbf e_n$ of an $n$-dimensional space with a dot product form an orthonormal basis if
+
+$$
+\forall i, j: \quad \mathbf e_i \cdot \mathbf e_j =
+\begin{cases}
+1 & i = j \\
+0 & i \ne j
+\end{cases}
+$$
+
+In the plane the usual names are $\mathbf e_x, \mathbf e_y$. Then
+
+$$
+\forall \mathbf a \ \ \exists!\, (a_x, a_y) \in \mathbb R^2: \quad \mathbf a = a_x\,\mathbf e_x + a_y\,\mathbf e_y
+$$

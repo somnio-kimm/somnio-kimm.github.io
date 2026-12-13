@@ -1,0 +1,19 @@
+---
+title: acceleration
+tags: [physics]
+draft: true
+---
+
+Acceleration is the rate at which a body's velocity changes. A body accelerates when it speeds up, slows down, or changes direction.
+
+## Definition
+
+For a motion $\mathbf r : I \to \mathbb R^3$ twice differentiable at $t$:
+
+$$
+\mathbf a(t) = \dot{\mathbf v}(t) = \ddot{\mathbf r}(t)
+$$
+
+Along a line: $a(t) = \ddot x(t)$.
+
+Frames that move relative to each other at constant velocity, without rotating, agree on every acceleration.
